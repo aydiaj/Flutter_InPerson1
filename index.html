@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width,initial-scale=1" name="viewport" />
+  <meta content="#10283e" name="theme-color" />
+  <meta content="Flutter widget fundamentals, screen composition, layout mechanics and guided experiments · SICT235."
+    name="description" />
+  <link href="images/favicon.svg" rel="icon" type="image/svg+xml" />
+  <title>Think in Widgets · 70-minute Workshop | SICT235</title>
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/session06-additions.css" rel="stylesheet" />
+  <script defer="" src="js/app.js?v=0708-v1"></script>
+  <script defer="" src="js/labs.js"></script>
+  <link href="css/session0708.css" rel="stylesheet" />
+  <link href="css/gallery.css" rel="stylesheet" />
+  <script defer="" src="js/gallery.js"></script>
+  <link href="css/live70.css" rel="stylesheet" />
+  <script defer="" src="js/live70.js"></script>
+  <link href="css/visual70.css" rel="stylesheet" />
+  <script defer="" src="js/trace.js"></script>
+  <link href="css/trace.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/layout-workbench.css">
+  <script defer src="js/layout-workbench.js"></script>
+</head>
+
+<body><a class="skip-link" href="#content">Skip to lesson</a>
+  <div class="app-shell">
+    <div class="mobile-scrim" hidden="" id="scrim"></div>
+    <aside aria-label="Codelab navigation" class="sidebar" id="sidebar">
+      <div class="brand">
+        <div aria-hidden="true" class="brand-icon"><svg height="27" viewbox="0 0 32 32" width="27">
+            <path d="M17 3H28L9 22H1L17 3ZM13 24l8-8h-8l-4 4 4 4Zm3 3h11l-6-6-5 6Z" fill="currentColor"></path>
+          </svg></div>
+        <div><span class="brand-label">TVET CODELAB STUDIO</span><strong>Mobile Apps · PDB2</strong></div><button
+          aria-label="Close navigation" class="icon-button sidebar-close" id="sidebarClose" type="button">✕</button>
+      </div>
+      <div class="sidebar-course"><span class="course-code">SICT235 · 2026–2027</span>
+        <h2>Think in Widgets · Live Workshop</h2>
+        <p>07–08 / Face-to-face discussion</p>
+        <div class="progress-summary"><span>Workshop progress</span><strong id="progressLabel">0 of 12</strong></div>
+        <div aria-label="Session completion" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0"
+          class="progress-track" id="progressbar" role="progressbar">
+          <div id="progressFill"></div>
+        </div>
+      </div>
+      <nav aria-label="Learning sections">
+        <ol class="step-nav" id="stepList">
+          <li class="nav-group">VISUAL GALLERY · 20 MIN</li>
+          <li><button class="step-link" data-step="0" type="button"><span class="step-number">01</span><span
+                class="step-nav-text">Start here<small>2 min</small></span><span aria-hidden="true"
+                class="step-check">✓</span></button></li>
+          <li><button class="step-link" data-step="1" type="button"><span class="step-number">02</span><span
+                class="step-nav-text">Screen structure<small>2 min</small></span><span aria-hidden="true"
+                class="step-check">✓</span></button></li>
+          <li><button class="step-link" data-step="2" type="button"><span class="step-number">03</span><span
+                class="step-nav-text">Display &amp; styling<small>3 min</small></span><span aria-hidden="true"
+                class="step-check">✓</span></button></li>
+          <li><button class="step-link" data-step="3" type="button"><span class="step-number">04</span><span
+                class="step-nav-text">Layout widgets<small>4 min</small></span><span aria-hidden="true"
+                class="step-check">✓</span></button></li>
+          <li><button class="step-link" data-step="4" type="button"><span class="step-number">05</span><span
+                class="step-nav-text">Buttons &amp; input<small>2 min</small></span><span aria-hidden="true"
+                class="step-check">✓</span></button></li>
+          <li><button class="step-link" data-step="5" type="button"><span class="step-number">06</span><span
+                class="step-nav-text">Scrolling widgets<small>4 min</small></span><span aria-hidden="true"
+                class="step-check">✓</span></button></li>
+          <li><button class="step-link" data-step="6" type="button"><span class="step-number">07</span><span
+                class="step-nav-text">Gestures<small>3 min</small></span><span aria-hidden="true"
+                class="step-check">✓</span></button></li>
+          <li class="nav-group">ACTIVE WORKSHOP · 50 MIN</li>
+          <li><button class="step-link" data-step="7" type="button"><span class="step-number">08</span><span
+                class="step-nav-text">Peer discovery<small>5 min</small></span><span aria-hidden="true"
+                class="step-check">✓</span></button></li>
+          <li><button class="step-link" data-step="8" type="button"><span class="step-number">09</span><span
+                class="step-nav-text">Unbox a UI<small>10 min</small></span><span aria-hidden="true"
+                class="step-check">✓</span></button></li>
+          <li><button class="step-link" data-step="9" type="button"><span class="step-number">10</span><span
+                class="step-nav-text">Build together<small>20 min</small></span><span aria-hidden="true"
+                class="step-check">✓</span></button></li>
+          <li><button class="step-link" data-step="10" type="button"><span class="step-number">11</span><span
+                class="step-nav-text">Predict &amp; verify<small>10 min</small></span><span aria-hidden="true"
+                class="step-check">✓</span></button></li>
+          <li><button class="step-link" data-step="11" type="button"><span class="step-number">12</span><span
+                class="step-nav-text">Reflect &amp; continue<small>5 min</small></span><span aria-hidden="true"
+                class="step-check">✓</span></button></li>
+        </ol>
+        <div class="quick-ref"><span class="nav-group">QUICK REFERENCES</span><a
+            href="https://docs.flutter.dev/ui/widgets" rel="noopener" target="_blank">Widget Catalog ↗</a><a
+            href="https://api.flutter.dev/" rel="noopener" target="_blank">API Reference ↗</a><a
+            href="https://flutter-layouts-demo.web.app/" rel="noopener" target="_blank">Flutter Layout Demo ↗</a><a
+            href="https://docs.flutter.dev/ui/layout/constraints" rel="noopener" target="_blank">Constraints ↗</a><a
+            href="https://dart.dev/language/dot-shorthands" rel="noopener" target="_blank">Modern Dart syntax ↗</a>
+        </div>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span>Progress saved on this device<button
+          class="reset-link" id="resetProgress" type="button">Reset progress</button></div>
+    </aside>
+    <div class="main-column">
+      <header class="topbar"><button aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation"
+          class="icon-button menu-toggle" id="menuToggle" type="button">☰</button>
+        <div class="breadcrumbs">SICT235 <span>/</span> Flutter Codelabs <span>/</span> <b>In-person workshop</b></div>
+        <div class="top-actions"><span class="time-chip">◷ 70 min · hands-on</span><button
+            aria-label="Toggle light or dark mode" class="icon-button" id="themeToggle" type="button"><span
+              id="themeIcon">◐</span></button></div>
+      </header>
+      <main class="main-content" id="content" tabindex="-1">
+        <section class="lesson-step" data-step="0" id="section-1">
+          <div class="hero s06-hero">
+            <div class="hero-copy"><span class="eyebrow">CODELAB 07–08 · FACE-TO-FACE WORKSHOP</span>
+              <h1>See the possibilities.<br /><em>Think in widgets.</em></h1>
+              <p>Observe real UI patterns, discuss widget choices, and build a small Flutter component together.</p>
+              <div class="hero-tags"><span>Visual gallery</span><span>Peer learning</span><span>Screen
+                  analysis</span><span>Layout reasoning</span></div>
+            </div>
+          </div>
+          <div class="learning-grid essential">
+            <div class="learning-card"><span class="kicker">PART I · EXPLORE, VISUALIZE &amp; COMPOSE</span>
+              <h3>What can I build with Flutter, and how should I think about building it?</h3>
+              <p>Discover the visual building blocks, analyze real screens, and translate designs into meaningful widget
+                hierarchies.</p>
+            </div>
+            <div class="learning-card"><span class="kicker">PART II · UNDERSTAND, EXPERIMENT &amp; DEBUG</span>
+              <h3>How does Flutter decide where widgets go, how large they become, and what happens when there isn't
+                enough space?</h3>
+              <p>Predict layout behavior, work with constraints, and repair common problems.</p>
+            </div>
+          </div>
+          <div class="g-question">
+            <h3>Today, you are the UI designers.</h3>
+            <div class="live-agenda">
+              <div><b>00–20</b><span>Visual gallery</span></div>
+              <div><b>20–25</b><span>Peer discovery</span></div>
+              <div><b>25–35</b><span>Unbox a UI</span></div>
+              <div><b>35–55</b><span>Build together</span></div>
+              <div><b>55–65</b><span>Predict &amp; verify</span></div>
+              <div><b>65–70</b><span>Reflect</span></div>
+            </div>
+            <p><strong>Before class:</strong> have a Flutter project ready to run or open <a href="https://dartpad.dev/"
+                rel="noopener" target="_blank">DartPad</a> in Flutter mode. Work in pairs if devices or connectivity are
+              limited.</p>
+            <p class="source-note">The visual models on this site are browser simulations; the coding task uses actual
+              Dart/Flutter source. Reference: Flutter Apprentice, Chapters 2–7. Page numbers refer to printed pages.</p>
+          </div>
+        </section>
+        <section class="lesson-step" data-step="1" hidden="" id="section-2">
+          <div class="section-top"><span class="overline">VISUAL GALLERY · 02</span><span class="duration">2 MIN</span>
+          </div>
+          <h1 class="section-heading">Screen structure</h1>
+          <p class="g-lede">Select the AppBar title, its action icons, the post feed and the bottom navigation. Follow
+            the highlighted Dart code.</p>
+          <article class="visual-board journal-anatomy trace-board">
+            <span class="kicker">READ THE INTERFACE THROUGH ITS SOURCE</span>
+            <h3>Who owns each part of this screen?</h3>
+            <p class="vb-lead">Select a part of the Food Journal to trace it to the constructor that configures it. The
+              interface is an illustrated reading aid, not a running app.</p>
+            <div class="trace-layout">
+              <div class="trace-visual">
+                <div class="trace-app" data-outline="theme">
+                  <button aria-pressed="false" class="trace-label trace-app-label" data-trace="theme"
+                    type="button"><strong>MaterialApp</strong><small>Theme · application configuration</small></button>
+                  <div class="trace-scaffold" data-outline="scaffold">
+                    <button aria-pressed="false" class="trace-label trace-scaffold-label" data-trace="scaffold"
+                      type="button"><strong>Scaffold</strong><small>JournalScreen</small></button>
+                    <div class="trace-screen">
+                      <div class="trace-appbar" data-outline="appbar"><button aria-pressed="false"
+                          class="trace-hit trace-title" data-trace="appbar" type="button">Food Journal</button><button
+                          aria-label="Trace the AppBar search and settings actions" aria-pressed="false"
+                          class="trace-hit trace-icons" data-trace="actions" type="button"><svg aria-hidden="true"
+                            viewbox="0 0 24 24">
+                            <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                            <path d="m15.5 15.5 4.5 4.5"></path>
+                          </svg><svg aria-hidden="true" viewbox="0 0 24 24">
+                            <path
+                              d="m9.3 3-.5 2.1-1.7 1-2.1-.6-2 3.5 1.6 1.5v2l-1.6 1.5 2 3.5 2.1-.6 1.7 1 .5 2.1h4l.5-2.1 1.7-1 2.1.6 2-3.5-1.6-1.5v-2l1.6-1.5-2-3.5-2.1.6-1.7-1-.5-2.1z"
+                              transform="translate(.7 .5)"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                          </svg></button></div>
+                      <button aria-pressed="false" class="trace-hit trace-body" data-trace="body" type="button"><span
+                          class="ja-card"><span class="ja-avatar">AM</span><span>Made lunch today<small>5 min
+                              ago</small></span></span><span class="ja-card"><span
+                            class="ja-avatar">SK</span><span>Tried a new recipe<small>12 min
+                              ago</small></span></span></button>
+                      <button aria-label="Trace bottom navigation bar" aria-pressed="false"
+                        class="trace-hit ja-nav trace-nav" data-trace="nav" type="button"><span
+                          class="trace-destination"><span class="ja-selected"><svg aria-hidden="true"
+                              viewbox="0 0 24 24">
+                              <path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"></path>
+                            </svg></span><small>Journal</small></span><span class="trace-destination"><span><svg
+                              aria-hidden="true" viewbox="0 0 24 24">
+                              <path d="M6 3h12v18l-6-4-6 4z"></path>
+                            </svg></span><small>Saved</small></span></button>
+                    </div>
+                  </div>
+                </div>
+                <div aria-live="polite" class="trace-explain"><strong id="traceTitle">MaterialApp → theme</strong>
+                  <p id="traceText">ThemeData provides shared defaults to descendant widgets. The AppBar explicitly
+                    reads primaryContainer from the inherited color scheme.</p>
+                </div>
+              </div>
+              <div class="trace-source">
+                <div class="trace-source-head"><strong>Source · constructor hierarchy</strong><small>Build methods
+                    excerpt</small></div>
+                <div class="trace-code-wrap">
+                  <p class="trace-file">JournalApp.build</p>
+                  <pre class="trace-pre"><span class="trace-code" data-code-region="app">MaterialApp(
+</span><span class="trace-code" data-code-region="app">  debugShowCheckedModeBanner: false,
+</span><span class="trace-code" data-code-region="theme">  theme: ThemeData(colorSchemeSeed: Colors.teal),
+</span><span class="trace-code" data-code-region="app">  home: const JournalScreen(),
+)
+</span></pre>
+                  <p class="trace-file">JournalScreen.build</p>
+                  <pre class="trace-pre"><span class="trace-code" data-code-region="scaffold">Scaffold(
+</span><span class="trace-code" data-code-region="appbar">  appBar: AppBar(
+    backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+    title: const Text('Food Journal'),
+</span><span class="trace-code" data-code-region="actions">    actions: [
+      IconButton(icon: const Icon(Icons.search),
+          onPressed: () =&gt; debugPrint('Search tapped')),
+      IconButton(icon: const Icon(Icons.settings_outlined),
+          onPressed: () =&gt; debugPrint('Settings tapped')),
+    ],
+</span><span class="trace-code" data-code-region="appbar">  ),
+</span><span class="trace-code" data-code-region="body">  body: ListView(
+    padding: const EdgeInsets.all(16),
+    children: const [
+      PostCard(initials: 'AM', comment: 'Made lunch today', time: '5 min ago'),
+      PostCard(initials: 'SK', comment: 'Tried a new recipe', time: '12 min ago'),
+    ],
+  ),
+</span><span class="trace-code" data-code-region="nav">  bottomNavigationBar: const NavigationBar(
+    destinations: [
+      NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Journal'),
+      NavigationDestination(icon: Icon(Icons.bookmark_outline), label: 'Saved'),
+    ],
+  ),
+</span><span class="trace-code" data-code-region="scaffold">)</span></pre>
+                </div>
+              </div>
+            </div>
+            <div class="trace-takeaway"><strong>Read the nesting:</strong> <code>MaterialApp.home</code> receives
+              <code>JournalScreen</code>. The screen builds a <code>Scaffold</code>. The Scaffold provides slots; the
+              <code>AppBar</code> supplies its own <code>title</code> and <code>actions</code>. The two
+              <code>PostCard</code> objects are children of the ListView.</div>
+            <details class="vb-reveal trace-practice">
+              <summary>Optional Flutter experiment · full source</summary>
+              <p>Change the color scheme seed to <code>Colors.deepPurple</code> and observe how widgets using the theme
+                respond. Then replace the settings icon with <code>Icons.info_outline</code> and update its callback.
+                The actions log to the console; navigation destinations are illustrative until the navigation lesson. We
+                build the same reusable PostCard in the guided exercise.</p>
+              <div class="live-actions"><a class="vb-button" download="" href="examples/screen_anatomy.dart">Download
+                  Dart example</a><button class="vb-button" data-copy-live="journalAnatomyCode" type="button">Copy full
+                  Dart code</button><a class="vb-button" href="https://dartpad.dev/" rel="noopener" target="_blank">Open
+                  DartPad ↗</a></div>
+              <pre class="vb-code" id="journalAnatomyCode">import 'package:flutter/material.dart';
+
+void main() =&gt; runApp(const JournalApp());
+
+class JournalApp extends StatelessWidget {
+  const JournalApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
+      home: const JournalScreen(),
+    );
+  }
+}
+
+class JournalScreen extends StatelessWidget {
+  const JournalScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+        title: const Text('Food Journal'),
+        actions: [
+          IconButton(icon: const Icon(Icons.search),
+              onPressed: () =&gt; debugPrint('Search tapped')),
+          IconButton(icon: const Icon(Icons.settings_outlined),
+              onPressed: () =&gt; debugPrint('Settings tapped')),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: const [
+          PostCard(initials: 'AM', comment: 'Made lunch today', time: '5 min ago'),
+          PostCard(initials: 'SK', comment: 'Tried a new recipe', time: '12 min ago'),
+        ],
+      ),
+      bottomNavigationBar: const NavigationBar(
+        destinations: [
+          NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Journal'),
+          NavigationDestination(icon: Icon(Icons.bookmark_outline), label: 'Saved'),
+        ],
+      ),
+    );
+  }
+}
+
+class PostCard extends StatelessWidget {
+  final String initials;
+  final String comment;
+  final String time;
+
+  const PostCard({super.key, required this.initials,
+    required this.comment, required this.time});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CircleAvatar(child: Text(initials)),
+            const SizedBox(width: 12),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(comment, style: Theme.of(context).textTheme.titleMedium),
+                Text(time, style: Theme.of(context).textTheme.bodySmall),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+</pre>
+            </details>
+            <p class="source-note">Original schematic; Flutter Apprentice, Ch. 3 (theme and Scaffold), and the PostCard
+              composition used later in this workshop.</p>
+          </article>
+          <details class="g-extra reference-gallery">
+            <summary>Extended gallery · explore independently</summary>
+            <div class="g-grid">
+              <article class="g-card">
+                <div class="g-preview">
+                  <div class="safe-demo">
+                    <div>Safe content</div>
+                  </div>
+                </div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/widgets/SafeArea-class.html" rel="noopener"
+                      target="_blank">SafeArea</a></h3>
+                  <p>Avoids system intrusions.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>Why should a full-screen photo sometimes extend beyond this area?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview">
+                  <div class="sample-bar full">☰   Explore <span>⌕　⋮</span></div>
+                </div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/material/AppBar-class.html" rel="noopener"
+                      target="_blank">AppBar</a></h3>
+                  <p>Screen title and actions.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>Which AppBar property holds the search and settings IconButtons?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview">
+                  <div class="sample-window">
+                    <div class="sample-bar">AppBar</div>
+                    <div class="sample-page">Body</div>
+                    <div class="sample-bar">Bottom area</div>
+                  </div>
+                </div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/material/Scaffold-class.html" rel="noopener"
+                      target="_blank">Scaffold</a></h3>
+                  <p>Common Material screen structure.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>Can one app have several Scaffold screens?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview">
+                  <div class="sample-window">
+                    <div class="sample-bar">App A</div>
+                    <div class="sample-page">Theme · routes</div>
+                  </div>
+                </div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/material/MaterialApp-class.html" rel="noopener"
+                      target="_blank">MaterialApp</a></h3>
+                  <p>App-level Material design, theme and navigation.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>Is MaterialApp itself the visible screen?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview">
+                  <div class="drawer-demo">
+                    <div>☰ Menu<br />Home<br />Settings</div><span>Screen</span>
+                  </div>
+                </div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/material/Drawer-class.html" rel="noopener"
+                      target="_blank">Drawer</a></h3>
+                  <p>Side navigation panel.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>When would you prefer a bottom navigation bar?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview">
+                  <div class="nav-demo"><span>⌂<br />Home</span><span>♡<br />Saved</span><span>⚙<br />Settings</span>
+                  </div>
+                </div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/material/NavigationBar-class.html" rel="noopener"
+                      target="_blank">NavigationBar</a></h3>
+                  <p>Switch among primary destinations.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>Is changing a destination the same as pushing a new route?</p>
+                  </details>
+                </div>
+              </article>
+            </div>
+          </details>
+        </section>
+        <section class="lesson-step" data-step="2" hidden="" id="section-3">
+          <div class="section-top"><span class="overline">VISUAL GALLERY · 03</span><span class="duration">3 MIN</span>
+          </div>
+          <h1 class="section-heading">Display &amp; styling</h1>
+          <p class="g-lede">What do users actually see? What is just styling or configuration?</p>
+          <div class="g-question live-task"><span class="kicker">DO TOGETHER · 3 MIN</span>
+            <h3>Name what you see</h3>
+            <p>Choose a card in the gallery. Which widgets display content? Which style is shared across the app?</p>
+            <p class="source-note">Flutter Apprentice · Ch. 3, pp. 87–91, 104–111 — design systems, styling, display and
+              layout.</p>
+          </div>
+          <article class="visual-board"><span class="kicker">LOOK · PREDICT · REVEAL</span>
+            <h3>Same content, different presentation</h3>
+            <p class="vb-lead">Which changes require a new widget, and which only change configuration?</p>
+            <div class="vb-pair">
+              <div class="vb-panel">
+                <h4>Text and theme</h4>
+                <div class="vb-theme" id="vbTheme"><small>FOOD JOURNAL</small><b>Today’s discoveries</b><span>Widget
+                    composition</span><span class="vb-theme-btn">Explore</span></div>
+                <div class="vb-control"><button class="vb-button" data-theme-preview="teal">Teal</button><button
+                    class="vb-button" data-theme-preview="purple">Purple</button><button class="vb-button"
+                    data-theme-preview="dark">Dark</button></div>
+              </div>
+              <div class="vb-panel">
+                <h4>Image sizing and clipping</h4>
+                <div class="vb-fit-pair">
+                  <div>
+                    <div class="vb-fit contain"><img alt="Entire landscape" src="images/layout-landscape.svg" /></div>
+                    <code>contain</code>
+                  </div>
+                  <div>
+                    <div class="vb-fit cover"><img alt="Cropped landscape" src="images/layout-landscape.svg" /></div>
+                    <code>cover</code>
+                  </div>
+                </div>
+                <p>Same image, same frame. Which preserves the whole image?</p>
+              </div>
+            </div>
+            <details class="vb-reveal">
+              <summary>Reveal the reasoning</summary>
+              <p><code>TextStyle</code> configures text, <code>ThemeData</code> shares styling, <code>BoxFit</code>
+                controls fitting; <code>ClipRRect</code> clips rounded corners. A different appearance does not
+                necessarily require a different widget.</p>
+            </details>
+            <p class="source-note">Flutter Apprentice, Ch. 3, pp. 87–91, 111, 119–120.</p>
+          </article>
+          <div class="g-grid">
+            <article class="g-card">
+              <div class="g-preview">
+                <div class="bigtext">Hello, Flutter!<small>Build something wonderful.</small></div>
+              </div>
+              <div class="g-copy">
+                <h3><a href="https://api.flutter.dev/flutter/widgets/Text-class.html" rel="noopener"
+                    target="_blank">Text</a></h3>
+                <p>Display text with a style.</p>
+                <details>
+                  <summary>Discuss</summary>
+                  <p>What changes with TextStyle, rather than another widget?</p>
+                </details>
+              </div>
+            </article>
+            <article class="g-card">
+              <div class="g-preview"><img alt="Mountain illustration" class="land" src="images/layout-landscape.svg" />
+              </div>
+              <div class="g-copy">
+                <h3><a href="https://api.flutter.dev/flutter/widgets/Image-class.html" rel="noopener"
+                    target="_blank">Image</a></h3>
+                <p>Display an image. </p>
+                <details>
+                  <summary>Discuss</summary>
+                  <p>What is the difference between fitting and clipping?</p>
+                </details>
+              </div>
+            </article>
+            <article class="g-card">
+              <div class="g-preview">
+                <div class="avatar">AJ</div>
+              </div>
+              <div class="g-copy">
+                <h3><a href="https://api.flutter.dev/flutter/material/CircleAvatar-class.html" rel="noopener"
+                    target="_blank">CircleAvatar</a></h3>
+                <p>Circular profile or initials.</p>
+                <details>
+                  <summary>Discuss</summary>
+                  <p>Can you create the same appearance with another widget?</p>
+                </details>
+              </div>
+            </article>
+            <article class="g-card">
+              <div class="g-preview">
+                <div class="mini-card">Flutter course<small>Widget composition</small></div>
+              </div>
+              <div class="g-copy">
+                <h3><a href="https://api.flutter.dev/flutter/material/Card-class.html" rel="noopener"
+                    target="_blank">Card</a></h3>
+                <p>Group related content.</p>
+                <details>
+                  <summary>Discuss</summary>
+                  <p>How does it differ from a decorated Container?</p>
+                </details>
+              </div>
+            </article>
+            <article class="g-card">
+              <div class="g-preview">
+                <div class="mini-tile">
+                  <div class="avatar small">F</div>
+                  <div>Flutter<small>Mobile apps</small></div><span>›</span>
+                </div>
+              </div>
+              <div class="g-copy">
+                <h3><a href="https://api.flutter.dev/flutter/material/ListTile-class.html" rel="noopener"
+                    target="_blank">ListTile</a></h3>
+                <p>Common row with leading, title, subtitle and trailing.</p>
+                <details>
+                  <summary>Discuss</summary>
+                  <p>How would you compose this manually?</p>
+                </details>
+              </div>
+            </article>
+            <article class="g-card">
+              <div class="g-preview">
+                <div class="chips"><span>Flutter</span><span>Design</span><span>TVET</span></div>
+              </div>
+              <div class="g-copy">
+                <h3><a href="https://api.flutter.dev/flutter/material/Chip-class.html" rel="noopener"
+                    target="_blank">Chip</a></h3>
+                <p>Compact label or category.</p>
+                <details>
+                  <summary>Discuss</summary>
+                  <p>What layout could hold many chips?</p>
+                </details>
+              </div>
+            </article>
+          </div>
+          <details class="g-extra reference-gallery">
+            <summary>Extended gallery · explore independently</summary>
+            <div class="g-grid">
+              <article class="g-card">
+                <div class="g-preview">
+                  <div class="bigtext">Learn <strong style="color:#008879">Flutter</strong> <em>today</em>.</div>
+                </div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/widgets/RichText-class.html" rel="noopener"
+                      target="_blank">RichText</a></h3>
+                  <p>Multiple styles within one text flow.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>When is one rich text flow better than a Row of Text?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview">
+                  <div class="selectable">Select this reference: SICT235</div>
+                </div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/material/SelectableText-class.html" rel="noopener"
+                      target="_blank">SelectableText</a></h3>
+                  <p>Text that users can select.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>Where is copying text useful?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview">
+                  <div class="icon-demo">★   ♡   ⌂</div>
+                </div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/widgets/Icon-class.html" rel="noopener"
+                      target="_blank">Icon</a></h3>
+                  <p>A symbolic graphic.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>When does an icon need a semantic label?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview">
+                  <div class="badge-demo">✉<sup>3</sup></div>
+                </div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/material/Badge-class.html" rel="noopener"
+                      target="_blank">Badge</a></h3>
+                  <p>Small status or count indicator.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>Which widget or layer positions the count?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview">
+                  <div class="div-demo">Profile
+                    <hr />Settings
+                  </div>
+                </div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/material/Divider-class.html" rel="noopener"
+                      target="_blank">Divider</a></h3>
+                  <p>Separate content visually.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>Is a divider the same as spacing?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview"><progress max="100" value="64"></progress></div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/material/LinearProgressIndicator-class.html"
+                      rel="noopener" target="_blank">LinearProgressIndicator</a></h3>
+                  <p>Show progress along a line.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>How is determinate progress different from an indeterminate loader?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview">
+                  <div class="spinner"></div>
+                </div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/material/CircularProgressIndicator-class.html"
+                      rel="noopener" target="_blank">CircularProgressIndicator</a></h3>
+                  <p>Circular progress or activity.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>Where do you see this in apps?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview">
+                  <div class="clip-round"><img alt="Mountain illustration" class="land"
+                      src="images/layout-landscape.svg" /></div>
+                </div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/widgets/ClipRRect-class.html" rel="noopener"
+                      target="_blank">ClipRRect</a></h3>
+                  <p>Clip child to rounded corners.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>Does setting borderRadius on every parent automatically clip the image?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview">
+                  <div class="clip-oval"><img alt="Mountain illustration" class="land"
+                      src="images/layout-landscape.svg" /></div>
+                </div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/widgets/ClipOval-class.html" rel="noopener"
+                      target="_blank">ClipOval</a></h3>
+                  <p>Clip child to an oval or circle.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>When would you use CircleAvatar instead?</p>
+                  </details>
+                </div>
+              </article>
+            </div>
+          </details>
+          <details class="g-extra">
+            <summary>Explore styling and image fitting live</summary>
+            <div class="lab-panel" data-lab="text"><span class="kicker">VISUAL LAB · CONCEPTUAL SIMULATION</span>
+              <h3>Typography studio</h3>
+              <p>Change typography and overflow. The preview models text layout approximately; Flutter font metrics may
+                differ.</p>
+              <div class="lab-controls"><label>Font size <output data-val="size">22</output><input data-control="size"
+                    max="36" min="12" step="1" type="range" value="22" /></label><label>Weight<select
+                    data-control="weight">
+                    <option value="normal">Normal</option>
+                    <option value="bold">Bold</option>
+                  </select></label><label>Text alignment<select data-control="align">
+                    <option value="start">Start</option>
+                    <option value="center">Center</option>
+                    <option value="end">End</option>
+                  </select></label><label>Maximum lines<select data-control="lines">
+                    <option value="1">1</option>
+                    <option selected="" value="2">2</option>
+                    <option value="3">3</option>
+                  </select></label><label>Overflow<select data-control="overflow">
+                    <option value="ellipsis">Ellipsis</option>
+                    <option value="clip">Clip</option>
+                  </select></label></div>
+              <div class="lab-stage" data-stage=""></div>
+              <pre aria-live="polite" class="lab-output" data-output=""></pre>
+              <p aria-live="polite" class="lab-explain" data-explain=""></p>
+            </div>
+            <div class="lab-panel" data-lab="image"><span class="kicker">VISUAL LAB · CONCEPTUAL SIMULATION</span>
+              <h3>Image fitting &amp; clipping</h3>
+              <p>The same original illustration in a fixed frame. Compare contain, cover, fill and alignment; clipping
+                changes visible edges, not the source image.</p>
+              <div class="lab-controls"><label>BoxFit<select data-control="fit">
+                    <option value="contain">contain</option>
+                    <option selected="" value="cover">cover</option>
+                    <option value="fill">fill</option>
+                    <option value="none">none</option>
+                  </select></label><label>Shape<select data-control="clip">
+                    <option value="square">Rectangle</option>
+                    <option value="round">Rounded</option>
+                    <option value="circle">Circle</option>
+                  </select></label></div>
+              <div class="lab-stage" data-stage=""></div>
+              <pre aria-live="polite" class="lab-output" data-output=""></pre>
+              <p aria-live="polite" class="lab-explain" data-explain=""></p>
+            </div>
+          </details>
+        </section>
+        <section class="lesson-step" data-step="3" hidden="" id="section-4">
+          <div class="section-top"><span class="overline">VISUAL GALLERY · 04</span><span class="duration">4 MIN</span>
+          </div>
+          <h1 class="section-heading">Layout widgets</h1>
+          <p class="g-lede">A single interface is rarely a single layout. Look at how nested layouts cooperate, and how
+            each reacts when the available space changes.</p>
+          <article class="visual-board layout-workbench" id="layoutWorkbench" data-selected="column">
+            <span class="kicker">READ THE LAYOUT · 4 MIN</span>
+            <h3>Build a destination card</h3>
+            <p class="vb-lead">The image, title, icon and tags are visible. Their positions come from different layout
+              widgets. Select a widget to trace its boundary and constructor.</p>
+            <div class="lw-toolbar" role="group" aria-label="Inspect layout widget">
+              <button type="button" data-lw="column" aria-pressed="true">Column</button><button type="button"
+                data-lw="stack" aria-pressed="false">Stack + Positioned</button><button type="button" data-lw="padding"
+                aria-pressed="false">Padding + SizedBox</button><button type="button" data-lw="row"
+                aria-pressed="false">Row + Expanded</button><button type="button" data-lw="wrap"
+                aria-pressed="false">Wrap</button>
+            </div>
+            <div class="lw-grid">
+              <div class="lw-visual">
+                <div class="lw-width-control"><label for="lwWidth">Available card width <output id="lwWidthValue"
+                      for="lwWidth">340</output> lp</label><input id="lwWidth" type="range" min="210" max="360"
+                    step="10" value="340">
+                  <div class="lw-range-label"><span>210 · compact</span><span>360 · wide</span></div>
+                </div>
+                <div class="lw-stage" id="lwStage">
+                  <div class="lw-card" id="lwCard" data-boundary="column">
+                    <div class="lw-photo" data-boundary="stack"><img src="images/layout-landscape.svg"
+                        alt="Illustrated mountain landscape"><span class="lw-photo-label">Weekend</span></div>
+                    <div class="lw-content" data-boundary="padding">
+                      <div class="lw-title-row" data-boundary="row" id="lwTitleRow">
+                        <div class="lw-title" id="lwTitle">Mountain escape at sunrise</div>
+                        <div class="lw-heart" aria-label="Favorite icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                              d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" />
+                          </svg></div>
+                      </div>
+                      <div class="lw-gap" data-boundary="padding"></div>
+                      <div class="lw-tags" data-boundary="wrap" id="lwTags">
+                        <span>Outdoor</span><span>Hiking</span><span>Photography</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="lw-measure"><span id="lwActual">340 lp</span><span>Teal outline · selected layout</span>
+                </div>
+                <div class="lw-budget" id="lwBudget" hidden>
+                  <div class="lw-budget-caption">Remaining width inside the padded Row</div>
+                  <div class="lw-budget-bar" aria-hidden="true"><span id="lwBudgetTitle">Title</span><span
+                      id="lwBudgetGap"></span><span id="lwBudgetIcon"></span></div>
+                  <p id="lwBudgetNote"></p>
+                </div>
+                <div class="lw-experiments" role="group" aria-label="Compare alternate layouts"><label><input
+                      type="checkbox" id="lwExpand" checked> Wrap title in <code>Expanded</code></label><label><input
+                      type="checkbox" id="lwWrap" checked> Use <code>Wrap</code> for tags (instead of
+                    Row)</label><button type="button" class="vb-button" id="lwReset">Reset</button></div>
+                <p class="lw-result" id="lwResult" aria-live="polite"></p>
+              </div>
+              <div class="lw-source">
+                <div class="lw-source-header"><strong id="lwSourceTitle">Column</strong><small>Constructor excerpt ·
+                    simplified</small></div>
+                <pre id="lwSourceCode" aria-label="Selected Dart source"></pre>
+                <div class="lw-explain"><strong id="lwConcept"></strong>
+                  <p id="lwDescription"></p>
+                </div>
+              </div>
+            </div>
+            <div class="lw-tree"><span class="kicker">SOURCE-LEVEL WIDGET TREE · SIMPLIFIED</span>
+              <div class="lw-tree-lines" aria-label="Widget tree">
+                <code>Card → Column</code><code>├─ Stack → SizedBox → Image; Positioned → badge</code><code>└─ Padding → Column</code><code>　 ├─ Row → <span id="lwTreeTitle">Expanded → Text</span> + SizedBox + Icon</code><code>　 ├─ SizedBox</code><code>　 └─ <span id="lwTreeTags">Wrap</span> → Chip × 3</code>
+              </div>
+            </div>
+            <div class="lw-task"><strong>Predict before testing</strong>
+              <p>At 210 lp, what happens to the title if you remove Expanded? What happens to the tags if you replace
+                Wrap with Row? Explain why these are two different layout problems.</p>
+              <details class="vb-reveal">
+                <summary>Reveal the reasoning</summary>
+                <p>The Row measures its non-flex children without a finite width limit along its main axis. Expanded
+                  gives the title a tight share of the remaining bounded width, so it can wrap. Wrap instead lays out
+                  separate children in runs; it does not allocate flex space. A Row does not automatically create
+                  another run. The parent constraint is the starting point for both decisions.</p>
+              </details>
+            </div>
+            <p class="source-note">Original browser layout model; dimensions, font and chip appearance are approximate,
+              not actual Flutter rendering. The stacking and nested-row patterns are adapted from Flutter Apprentice Ch.
+              3, pp. 108–115; see also the book’s Inspector guidelines in Ch. 4, pp. 135–137.</p>
+            <details class="g-extra">
+              <summary>Run the actual Flutter example · optional practice</summary>
+              <p>Download both files. Copy <code>destination_layout.dart</code> into <code>lib/main.dart</code> and the
+                image into <code>assets/layout-landscape.png</code>. Register the asset under
+                <code>flutter: assets:</code> in pubspec.yaml, then run in your existing Flutter project. Change
+                <code>useExpanded</code> and <code>useWrap</code>, hot reload, and use Flutter Inspector → Show
+                Guidelines to inspect real layout bounds.</p>
+              <div class="lab-actions"><a href="examples/destination_layout.dart" download>Download Dart source</a><a
+                  href="examples/assets/layout-landscape.png" download>Download image asset</a><a
+                  href="https://docs.flutter.dev/ui/layout/constraints" target="_blank" rel="noopener">Constraints
+                  reference ↗</a></div>
+              <pre>flutter:
+  assets:
+    - assets/layout-landscape.png</pre>
+            </details>
+          </article>
+          <div class="g-question"><span class="kicker">NEXT · PREDICT &amp; VERIFY</span>
+            <h3>From choosing layouts to understanding their properties</h3>
+            <p>Later in Section 11, experiment with <code>mainAxisAlignment</code>, <code>crossAxisAlignment</code>,
+              <code>mainAxisSize</code>, flex ratios and paint order. Keep the first pass focused on selecting the right
+              widget.</p><a href="https://flutter-layouts-demo.web.app/" target="_blank" rel="noopener">Open the
+              original Flutter Layout Demo ↗</a>
+          </div>
+          <details class="g-extra">
+            <summary>Layout widget reference · explore independently</summary>
+            <div class="lw-reference">
+              <p><strong>Single child:</strong> <a
+                  href="https://api.flutter.dev/flutter/widgets/Padding-class.html">Padding</a> · <a
+                  href="https://api.flutter.dev/flutter/widgets/SizedBox-class.html">SizedBox</a> · <a
+                  href="https://api.flutter.dev/flutter/widgets/Align-class.html">Align</a> · <a
+                  href="https://api.flutter.dev/flutter/widgets/Center-class.html">Center</a> · <a
+                  href="https://api.flutter.dev/flutter/widgets/Container-class.html">Container</a> · <a
+                  href="https://api.flutter.dev/flutter/widgets/AspectRatio-class.html">AspectRatio</a></p>
+              <p><strong>Multiple children:</strong> <a
+                  href="https://api.flutter.dev/flutter/widgets/Row-class.html">Row</a> · <a
+                  href="https://api.flutter.dev/flutter/widgets/Column-class.html">Column</a> · <a
+                  href="https://api.flutter.dev/flutter/widgets/Stack-class.html">Stack</a> · <a
+                  href="https://api.flutter.dev/flutter/widgets/Wrap-class.html">Wrap</a></p>
+              <p><strong>Configure a child in a parent layout:</strong> <a
+                  href="https://api.flutter.dev/flutter/widgets/Expanded-class.html">Expanded</a> · <a
+                  href="https://api.flutter.dev/flutter/widgets/Flexible-class.html">Flexible</a> (Flex) · <a
+                  href="https://api.flutter.dev/flutter/widgets/Positioned-class.html">Positioned</a> (Stack). These are
+                not standalone substitutes for their parent layouts.</p>
+            </div>
+          </details>
+        </section>
+        <section class="lesson-step" data-step="4" hidden="" id="section-5">
+          <div class="section-top"><span class="overline">VISUAL GALLERY · 05</span><span class="duration">2 MIN</span>
+          </div>
+          <h1 class="section-heading">Buttons &amp; input</h1>
+          <p class="g-lede">Choose a control according to the action and the information it collects. Try each preview.
+          </p>
+          <div class="g-question live-task"><span class="kicker">DO TOGETHER · 2 MIN</span>
+            <h3>Choose an action</h3>
+            <p>Try a button and a switch. Which action sends a command, and which control represents a value?</p>
+            <p class="source-note">Flutter Apprentice · Ch. 7, p. 215 and following — interaction and user input.</p>
+          </div>
+          <article class="visual-board"><span class="kicker">LOOK · PREDICT · REVEAL</span>
+            <h3>Choose controls by intent</h3>
+            <p class="vb-lead">Point to the control for typing a name, selecting a preference, and submitting a command.
+            </p>
+            <div class="vb-form">
+              <h4>Profile preferences</h4><label>Display name<input id="vbName" placeholder="Type a name"
+                  type="text" /></label><label class="vb-check"><input id="vbNotify" type="checkbox" /> Receive
+                updates</label><label>Font size<input id="vbFont" max="24" min="12" type="range" value="16" /></label>
+              <div class="vb-profile-preview" id="vbProfile">Your profile preview</div><button class="vb-button"
+                id="vbSave" type="button">Save</button><output aria-live="polite" id="vbSaved"></output>
+            </div>
+            <details class="vb-reveal">
+              <summary>Reveal the reasoning</summary>
+              <p><code>TextField</code> collects text, <code>Checkbox</code> represents a Boolean selection,
+                <code>Slider</code> adjusts a value, and <code>FilledButton</code> triggers an action. The browser
+                example updates immediately; Flutter state implementation comes later.</p>
+            </details>
+          </article>
+          <div class="g-grid">
+            <article class="g-card">
+              <div class="g-preview"><button class="demo-btn" data-press="" type="button">Continue</button></div>
+              <div class="g-copy">
+                <h3><a href="https://api.flutter.dev/flutter/material/FilledButton-class.html" rel="noopener"
+                    target="_blank">FilledButton</a></h3>
+                <p>High-emphasis action.</p>
+                <details>
+                  <summary>Discuss</summary>
+                  <p>Which action is primary?</p>
+                </details>
+              </div>
+            </article>
+            <article class="g-card">
+              <div class="g-preview"><button class="demo-btn icon" data-press="" type="button">♡</button></div>
+              <div class="g-copy">
+                <h3><a href="https://api.flutter.dev/flutter/material/IconButton-class.html" rel="noopener"
+                    target="_blank">IconButton</a></h3>
+                <p>Icon-based action.</p>
+                <details>
+                  <summary>Discuss</summary>
+                  <p>How do we communicate its meaning?</p>
+                </details>
+              </div>
+            </article>
+            <article class="g-card">
+              <div class="g-preview"><input aria-label="Name" class="demo-input" placeholder="Enter your name" /></div>
+              <div class="g-copy">
+                <h3><a href="https://api.flutter.dev/flutter/material/TextField-class.html" rel="noopener"
+                    target="_blank">TextField</a></h3>
+                <p>Collect text input.</p>
+                <details>
+                  <summary>Discuss</summary>
+                  <p>What is a controller for?</p>
+                </details>
+              </div>
+            </article>
+            <article class="g-card">
+              <div class="g-preview"><label class="switch-demo"><input checked="" type="checkbox" /><span></span>
+                  Wi-Fi</label></div>
+              <div class="g-copy">
+                <h3><a href="https://api.flutter.dev/flutter/material/Switch-class.html" rel="noopener"
+                    target="_blank">Switch</a></h3>
+                <p>Toggle a setting.</p>
+                <details>
+                  <summary>Discuss</summary>
+                  <p>Should the setting apply immediately?</p>
+                </details>
+              </div>
+            </article>
+          </div>
+          <details class="g-extra reference-gallery">
+            <summary>Extended gallery · explore independently</summary>
+            <div class="g-grid">
+              <article class="g-card">
+                <div class="g-preview"><button class="demo-btn elevated" data-press="" type="button">Continue</button>
+                </div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/material/ElevatedButton-class.html" rel="noopener"
+                      target="_blank">ElevatedButton</a></h3>
+                  <p>Button with elevation.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>When does elevation help?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview"><button class="demo-btn outlined" data-press="" type="button">Cancel</button>
+                </div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/material/OutlinedButton-class.html" rel="noopener"
+                      target="_blank">OutlinedButton</a></h3>
+                  <p>Secondary action.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>Which button should be visually stronger?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview"><button class="demo-btn text" data-press="" type="button">Skip</button></div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/material/TextButton-class.html" rel="noopener"
+                      target="_blank">TextButton</a></h3>
+                  <p>Low-emphasis action.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>Where might this be appropriate?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview"><button class="demo-btn fab" data-press="" type="button">+</button></div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/material/FloatingActionButton-class.html" rel="noopener"
+                      target="_blank">FloatingActionButton</a></h3>
+                  <p>Prominent screen action.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>Should every screen have a FAB?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview"><label><input checked="" type="checkbox" /> Remember me</label></div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/material/Checkbox-class.html" rel="noopener"
+                      target="_blank">Checkbox</a></h3>
+                  <p>Independent yes/no choice.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>Can several checkboxes be selected?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview">
+                  <div class="radios"><label><input checked="" name="radioDemo" type="radio" /> A</label><label><input
+                        name="radioDemo" type="radio" /> B</label></div>
+                </div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/material/Radio-class.html" rel="noopener"
+                      target="_blank">Radio</a></h3>
+                  <p>Select one option in a group.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>How is this different from checkboxes?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview"><label><input data-slider="" max="100" min="0" type="range"
+                      value="45" /><output>45</output></label></div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/material/Slider-class.html" rel="noopener"
+                      target="_blank">Slider</a></h3>
+                  <p>Select a value within a range.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>Does moving the slider change its configuration automatically in Flutter?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview"><select aria-label="Choose course" class="demo-input">
+                    <option>Flutter</option>
+                    <option>Database</option>
+                    <option>Web</option>
+                  </select></div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/material/DropdownMenu-class.html" rel="noopener"
+                      target="_blank">DropdownMenu</a></h3>
+                  <p>Choose from a menu.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>When is a dropdown preferable to radio buttons?</p>
+                  </details>
+                </div>
+              </article>
+            </div>
+          </details>
+          <div aria-live="polite" class="g-status" id="buttonStatus">Try pressing a button.</div>
+          <div class="g-question"><span class="kicker">DISCUSS BEFORE REVEALING</span>
+            <h3>Does every interactive widget need its own StatefulWidget?</h3>
+            <details>
+              <summary>Reveal discussion notes</summary>
+              <p>No. A stateless component can receive a callback or display state owned elsewhere. Flutter widget
+                objects remain immutable.</p>
+            </details>
+          </div>
+        </section>
+        <section class="lesson-step" data-step="5" hidden="" id="section-6">
+          <div class="section-top"><span class="overline">VISUAL GALLERY · 06</span><span class="duration">4 MIN</span>
+          </div>
+          <h1 class="section-heading">Scrolling widgets</h1>
+          <p class="g-lede">Actually scroll each preview. Identify what moves, the direction, and how children are
+            arranged.</p>
+          <div class="g-question live-task"><span class="kicker">DO TOGETHER · 4 MIN</span>
+            <h3>Scroll in two directions</h3>
+            <p>Try the mini Explore screen below. Point out which parts scroll horizontally and vertically, then compare
+              list, grid and pages.</p>
+            <p class="source-note">Flutter Apprentice · Ch. 5, pp. 161–162, 172–175, 184; Ch. 6, pp. 187–188, 206.</p>
+          </div>
+          <article class="visual-board"><span class="kicker">LOOK · PREDICT · REVEAL</span>
+            <h3>Which part scrolls?</h3>
+            <p class="vb-lead">Try each mini screen. Decide which scrolling widget best matches the content.</p>
+            <div class="vb-pair">
+              <div class="vb-panel">
+                <h4>ListView / GridView</h4>
+                <div class="vb-scroll-pair">
+                  <div>
+                    <div class="vb-scroll list">
+                      <div>Item 1</div>
+                      <div>Item 2</div>
+                      <div>Item 3</div>
+                      <div>Item 4</div>
+                      <div>Item 5</div>
+                      <div>Item 6</div>
+                      <div>Item 7</div>
+                      <div>Item 8</div>
+                    </div><small>Vertical list ↕</small>
+                  </div>
+                  <div>
+                    <div class="vb-scroll grid">
+                      <div>1</div>
+                      <div>2</div>
+                      <div>3</div>
+                      <div>4</div>
+                      <div>5</div>
+                      <div>6</div>
+                      <div>7</div>
+                      <div>8</div>
+                      <div>9</div>
+                      <div>10</div>
+                      <div>11</div>
+                      <div>12</div>
+                    </div><small>Vertical grid ↕</small>
+                  </div>
+                </div>
+              </div>
+              <div class="vb-panel">
+                <h4>SingleChildScrollView / PageView</h4>
+                <div class="vb-scroll-pair">
+                  <div>
+                    <div class="vb-scroll article"><b>Recipe</b><img alt="Illustration"
+                        src="images/layout-landscape.svg" />
+                      <p>Ingredients</p>
+                      <p>Preparation steps</p>
+                      <p>Serving notes</p>
+                      <p>Enjoy!</p>
+                    </div><small>One child ↕</small>
+                  </div>
+                  <div>
+                    <div class="vb-scroll pages">
+                      <div>Page 1</div>
+                      <div>Page 2</div>
+                      <div>Page 3</div>
+                    </div><small>Swipe / scroll ↔</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <details class="vb-reveal">
+              <summary>Reveal the reasoning</summary>
+              <p>A list arranges items linearly; a grid arranges items in rows and columns.
+                <code>SingleChildScrollView</code> scrolls one child (often a composed Column). <code>PageView</code>
+                moves between pages. Use builders for large collections when appropriate.</p>
+            </details>
+            <p class="source-note">Chapter 5, pp. 161–175; Chapter 6, pp. 187–188, 206. Browser analogues.</p>
+          </article>
+          <div class="lab-panel"><span class="kicker">TRY IT · YUMMY EXPLORE PATTERN</span>
+            <h3>One screen, different scroll directions</h3>
+            <div aria-label="Vertically scrolling explore screen" class="explore-model" tabindex="0">
+              <h4>Food near me</h4>
+              <div aria-label="Horizontally scrolling restaurants" class="explore-strip horizontal" tabindex="0">
+                <div>🍕<b>Pizza</b></div>
+                <div>🥗<b>Salad</b></div>
+                <div>🍜<b>Noodles</b></div>
+                <div>🥙<b>Wraps</b></div>
+              </div>
+              <h4>Categories</h4>
+              <div aria-label="Horizontally scrolling categories" class="explore-strip horizontal" tabindex="0">
+                <div>🍰<b>Dessert</b></div>
+                <div>🍲<b>Soup</b></div>
+                <div>🥤<b>Drinks</b></div>
+              </div>
+              <h4>Friends' posts</h4>
+              <div class="explore-post">AM · Made lunch today</div>
+              <div class="explore-post">SK · Tried a new recipe</div>
+              <div class="explore-post">JR · Dinner ideas</div>
+            </div>
+            <details>
+              <summary>Reveal the design idea</summary>
+              <p>One vertical scrollable page containing bounded horizontal restaurant and category lists and a post
+                section. For long lists, use lazy builders; avoid unbounded nested scrollables. Full implementation is
+                for the scrolling lesson.</p>
+            </details>
+            <p class="source-note">Original illustration inspired by Flutter Apprentice, pp. 162, 172–175.</p>
+          </div>
+          <div class="g-grid">
+            <article class="g-card">
+              <div class="g-preview">
+                <div aria-label="Scrollable example" class="scroll-demo vertical" tabindex="0">
+                  <div class="scroll-item">Item 1</div>
+                  <div class="scroll-item">Item 2</div>
+                  <div class="scroll-item">Item 3</div>
+                  <div class="scroll-item">Item 4</div>
+                  <div class="scroll-item">Item 5</div>
+                  <div class="scroll-item">Item 6</div>
+                  <div class="scroll-item">Item 7</div>
+                  <div class="scroll-item">Item 8</div>
+                </div>
+              </div>
+              <div class="g-copy">
+                <h3><a href="https://api.flutter.dev/flutter/widgets/ListView-class.html" rel="noopener"
+                    target="_blank">ListView</a></h3>
+                <p>Linear scrollable collection.</p>
+                <details>
+                  <summary>Discuss</summary>
+                  <p>When would ListView.builder be preferable?</p>
+                </details>
+              </div>
+            </article>
+            <article class="g-card">
+              <div class="g-preview">
+                <div aria-label="Scrollable example" class="scroll-demo grid-scroll" tabindex="0">
+                  <div class="grid-item-demo">1</div>
+                  <div class="grid-item-demo">2</div>
+                  <div class="grid-item-demo">3</div>
+                  <div class="grid-item-demo">4</div>
+                  <div class="grid-item-demo">5</div>
+                  <div class="grid-item-demo">6</div>
+                  <div class="grid-item-demo">7</div>
+                  <div class="grid-item-demo">8</div>
+                  <div class="grid-item-demo">9</div>
+                  <div class="grid-item-demo">10</div>
+                  <div class="grid-item-demo">11</div>
+                  <div class="grid-item-demo">12</div>
+                </div>
+              </div>
+              <div class="g-copy">
+                <h3><a href="https://api.flutter.dev/flutter/widgets/GridView-class.html" rel="noopener"
+                    target="_blank">GridView</a></h3>
+                <p>Scrollable two-dimensional arrangement.</p>
+                <details>
+                  <summary>Discuss</summary>
+                  <p>Why is a grid suitable for a product catalog?</p>
+                </details>
+              </div>
+            </article>
+            <article class="g-card">
+              <div class="g-preview">
+                <div aria-label="Scrollable example" class="scroll-demo vertical" tabindex="0">
+                  <div class="single-content"><img alt="Mountain illustration" class="land"
+                      src="images/layout-landscape.svg" /><strong>Destination details</strong>
+                    <p>Explore the mountains and enjoy the scenery.</p>
+                    <p>Highlights</p>
+                    <p>Travel information</p>
+                    <p>Reviews and notes</p>
+                  </div>
+                </div>
+              </div>
+              <div class="g-copy">
+                <h3><a href="https://api.flutter.dev/flutter/widgets/SingleChildScrollView-class.html" rel="noopener"
+                    target="_blank">SingleChildScrollView</a></h3>
+                <p>Scroll one child, often a Column.</p>
+                <details>
+                  <summary>Discuss</summary>
+                  <p>Why is it not the default choice for thousands of items?</p>
+                </details>
+              </div>
+            </article>
+            <article class="g-card">
+              <div class="g-preview">
+                <div class="page-wrap">
+                  <div aria-label="Scrollable example" class="scroll-demo pages" tabindex="0">
+                    <div class="page-demo">Page 1</div>
+                    <div class="page-demo">Page 2</div>
+                    <div class="page-demo">Page 3</div>
+                  </div>
+                  <div class="pager"><button data-page="-1">‹</button><button data-page="1">›</button></div>
+                </div>
+              </div>
+              <div class="g-copy">
+                <h3><a href="https://api.flutter.dev/flutter/widgets/PageView-class.html" rel="noopener"
+                    target="_blank">PageView</a></h3>
+                <p>Scroll between pages.</p>
+                <details>
+                  <summary>Discuss</summary>
+                  <p>How is paging different from continuous scrolling?</p>
+                </details>
+              </div>
+            </article>
+          </div>
+          <div class="lab-panel">
+            <h3>Horizontal ListView</h3>
+            <div aria-label="Scrollable example" class="scroll-demo horizontal" tabindex="0">
+              <div class="scroll-item">Category 1</div>
+              <div class="scroll-item">Category 2</div>
+              <div class="scroll-item">Category 3</div>
+              <div class="scroll-item">Category 4</div>
+              <div class="scroll-item">Category 5</div>
+              <div class="scroll-item">Category 6</div>
+              <div class="scroll-item">Category 7</div>
+            </div>
+            <p>Scroll horizontally, or use Shift + mouse wheel / trackpad.</p>
+          </div>
+          <div class="g-question"><span class="kicker">DISCUSS BEFORE REVEALING</span>
+            <h3>What would you use for a long feed, a photo grid, and an onboarding flow?</h3>
+            <details>
+              <summary>Reveal discussion notes</summary>
+              <p>ListView.builder, GridView.builder, and PageView respectively are common choices. Consider item
+                construction, scroll direction and whether pages should snap.</p>
+            </details>
+          </div>
+        </section>
+        <section class="lesson-step" data-step="6" hidden="" id="section-7">
+          <div class="section-top"><span class="overline">VISUAL GALLERY · 07</span><span class="duration">3 MIN</span>
+          </div>
+          <h1 class="section-heading">Gestures</h1>
+          <p class="g-lede">Gestures are recognized interactions. A callback tells your app what to do with them.</p>
+          <div class="lab-panel"><span class="kicker">INTERACTION IN CONTEXT</span>
+            <h3>Tap a menu item</h3>
+            <p>What happens after the gesture? Open a detail sheet, then choose a quantity.</p><button class="demo-btn"
+              id="openSheet" type="button">🍕 Margherita pizza · View details</button>
+            <dialog id="sheetDemo">
+              <h3>Margherita pizza</h3>
+              <p>Choose a quantity</p>
+              <div class="sheet-controls"><button data-qty="-1" type="button">−</button><output
+                  id="qty">1</output><button data-qty="1" type="button">+</button></div><button class="demo-btn"
+                id="closeSheet" type="button">Done</button>
+            </dialog>
+            <p class="source-note">Browser analogue of InkWell → showModalBottomSheet; Flutter Apprentice pp. 219–221.
+              State and navigation implementation comes later.</p>
+          </div>
+          <div class="g-question live-task"><span class="kicker">DO TOGETHER · 3 MIN</span>
+            <h3>Act and name the callback</h3>
+            <p>Try a tap and a long press, then swipe away a sample row. What is the gesture, and what is the response?
+            </p>
+            <p class="source-note">Flutter Apprentice · Ch. 2, p. 69; Ch. 7, pp. 215, 219–221 — gesture and modal sheet.
+            </p>
+          </div>
+          <article class="visual-board"><span class="kicker">LOOK · PREDICT · REVEAL</span>
+            <h3>Gesture → callback → response</h3>
+            <p class="vb-lead">Tap the image or long-press it. Predict what the callback could do before testing.</p>
+            <div class="vb-gesture-flow"><button class="vb-gesture-photo" id="vbGesture" type="button"><img
+                  alt="Landscape, tap or hold to interact" src="images/layout-landscape.svg" /><span>Tap or
+                  hold</span></button>
+              <div class="vb-arrow">→</div>
+              <div class="vb-flow-box"><small>CALLBACK</small><b id="vbCallback">Waiting for gesture</b></div>
+              <div class="vb-arrow">→</div>
+              <div class="vb-flow-box"><small>RESPONSE</small><b aria-live="polite" id="vbResponse">No action yet</b>
+              </div>
+            </div>
+            <details class="vb-reveal">
+              <summary>Reveal the reasoning</summary>
+              <p>A gesture detector recognizes input and invokes a callback. <code>InkWell</code> provides Material ink
+                feedback for supported gestures when used with a Material ancestor. Neither requires the enclosing
+                component to own mutable local state just to invoke a callback.</p>
+              <pre class="vb-code">GestureDetector(
+  onTap: () =&gt; debugPrint('Opened'),
+  onLongPress: () =&gt; debugPrint('Options'),
+  child: Image.asset('assets/photo.jpg'),
+)</pre>
+            </details>
+            <p class="source-note">Original browser model; Ch. 2, p. 69 and Ch. 7, pp. 219–221.</p>
+          </article>
+          <details class="g-extra">
+            <summary>Explore all six gesture types</summary>
+            <div class="g-grid gestures">
+              <article class="g-card">
+                <div class="g-preview"><button aria-label="Double tap demo" class="gesture-pad"
+                    data-gesture="double">◎<small>Double tap</small></button></div>
+                <div class="g-copy">
+                  <h3>Double tap</h3>
+                  <p><code>onDoubleTap</code></p>
+                  <div aria-live="polite" class="gesture-result">Try it.</div>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview"><button aria-label="Drag demo" class="gesture-pad"
+                    data-gesture="drag">↔<small>Drag</small></button></div>
+                <div class="g-copy">
+                  <h3>Drag</h3>
+                  <p><code>onPanUpdate</code></p>
+                  <div aria-live="polite" class="gesture-result">Try it.</div>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview"><button aria-label="Swipe demo" class="gesture-pad"
+                    data-gesture="swipe">→<small>Swipe</small></button></div>
+                <div class="g-copy">
+                  <h3>Swipe</h3>
+                  <p><code>onHorizontalDragEnd</code></p>
+                  <div aria-live="polite" class="gesture-result">Try it.</div>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview"><button aria-label="Pinch / zoom demo" class="gesture-pad"
+                    data-gesture="pinch">⤢<small>Pinch / zoom</small></button></div>
+                <div class="g-copy">
+                  <h3>Pinch / zoom</h3>
+                  <p><code>onScaleUpdate</code></p>
+                  <div aria-live="polite" class="gesture-result">Try it.</div>
+                </div>
+              </article>
+            </div>
+          </details>
+          <div class="g-grid gestures">
+            <article class="g-card">
+              <div class="g-preview"><button aria-label="Tap demo" class="gesture-pad"
+                  data-gesture="tap">●<small>Tap</small></button></div>
+              <div class="g-copy">
+                <h3>Tap</h3>
+                <p><code>onTap</code></p>
+                <div aria-live="polite" class="gesture-result">Try it.</div>
+              </div>
+            </article>
+            <article class="g-card">
+              <div class="g-preview"><button aria-label="Long press demo" class="gesture-pad"
+                  data-gesture="long">◷<small>Long press</small></button></div>
+              <div class="g-copy">
+                <h3>Long press</h3>
+                <p><code>onLongPress</code></p>
+                <div aria-live="polite" class="gesture-result">Try it.</div>
+              </div>
+            </article>
+          </div>
+          <p class="source-note">For pinch, use two fingers or the mouse wheel over the pad; keyboard users can press
+            Enter to demonstrate the event. Browser timing and movement are illustrative, not Flutter gesture-arena
+            behavior.</p>
+          <div class="g-grid">
+            <article class="g-card">
+              <div class="g-preview"><button class="gesture-pad compact" data-gesture="tap">Tap this surface</button>
+                <div aria-live="polite" class="gesture-result">Try it.</div>
+              </div>
+              <div class="g-copy">
+                <h3><a href="https://api.flutter.dev/flutter/widgets/GestureDetector-class.html" rel="noopener"
+                    target="_blank">GestureDetector</a></h3>
+                <p>Recognize gestures without built-in Material ripple.</p>
+                <details>
+                  <summary>Discuss</summary>
+                  <p>Does it need to draw anything itself?</p>
+                </details>
+              </div>
+            </article>
+            <article class="g-card">
+              <div class="g-preview"><button class="ink-demo" data-press="">Tap for ink feedback</button></div>
+              <div class="g-copy">
+                <h3><a href="https://api.flutter.dev/flutter/material/InkWell-class.html" rel="noopener"
+                    target="_blank">InkWell</a></h3>
+                <p>Tap interaction with Material ink feedback.</p>
+                <details>
+                  <summary>Discuss</summary>
+                  <p>Why might this be preferred for a Material card?</p>
+                </details>
+              </div>
+            </article>
+            <article class="g-card">
+              <div class="g-preview">
+                <div class="dismiss-demo" tabindex="0">Swipe me →</div><button data-dismiss="">Dismiss</button><button
+                  data-restore="">Restore</button>
+              </div>
+              <div class="g-copy">
+                <h3><a href="https://api.flutter.dev/flutter/widgets/Dismissible-class.html" rel="noopener"
+                    target="_blank">Dismissible</a></h3>
+                <p>Swipe an item away.</p>
+                <details>
+                  <summary>Discuss</summary>
+                  <p>Which applications commonly use dismissible rows?</p>
+                </details>
+              </div>
+            </article>
+          </div>
+          <details class="g-extra reference-gallery">
+            <summary>Extended gallery · explore independently</summary>
+            <div class="g-grid">
+              <article class="g-card">
+                <div class="g-preview">
+                  <div class="drag-zone">
+                    <div class="drag-piece" draggable="true" tabindex="0">Drag me</div>
+                    <div class="drop-zone">Drop here</div>
+                  </div><button data-drop="">Move to target</button>
+                </div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/widgets/Draggable-class.html" rel="noopener"
+                      target="_blank">Draggable</a></h3>
+                  <p>Drag data-bearing feedback to a target.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>What role does DragTarget play?</p>
+                  </details>
+                </div>
+              </article>
+              <article class="g-card">
+                <div class="g-preview">
+                  <div class="zoom-view"><img alt="Mountain illustration" class="land"
+                      src="images/layout-landscape.svg" /></div><button data-zoom="1">＋</button> <button
+                    data-zoom="-1">−</button> <button data-zoom="0">Reset</button>
+                </div>
+                <div class="g-copy">
+                  <h3><a href="https://api.flutter.dev/flutter/widgets/InteractiveViewer-class.html" rel="noopener"
+                      target="_blank">InteractiveViewer</a></h3>
+                  <p>Pan and zoom a child.</p>
+                  <details>
+                    <summary>Discuss</summary>
+                    <p>When would you use this instead of writing a scale handler?</p>
+                  </details>
+                </div>
+              </article>
+            </div>
+          </details>
+          <div class="g-question"><span class="kicker">DISCUSS BEFORE REVEALING</span>
+            <h3>Can you make an image respond to a tap without changing the Image class?</h3>
+            <details>
+              <summary>Reveal discussion notes</summary>
+              <p>Wrap it in a GestureDetector or InkWell (with a suitable Material ancestor for ink). Pass a callback.
+                Gesture recognition, event handling, and state ownership are separate concerns.</p>
+            </details>
+          </div>
+        </section>
+        <section class="lesson-step" data-step="7" hidden="" id="section-8">
+          <div class="section-top"><span class="overline">DISCUSSION · 08</span><span class="duration">5 MIN</span>
+          </div>
+          <h1 class="section-heading">Peer discovery</h1>
+          <article class="visual-board"><span class="kicker">LOOK · PREDICT · REVEAL</span>
+            <h3>Peer discovery in context</h3>
+            <p class="vb-lead">Which discoveries could build this familiar email-recipient interface?</p>
+            <div class="vb-email">
+              <div class="vb-email-head">New message</div>
+              <div class="vb-email-row"><b>To</b>
+                <div class="vb-recipients" id="vbRecipients"><span>Alex <button
+                      aria-label="Remove Alex">×</button></span><span>Sam <button
+                      aria-label="Remove Sam">×</button></span><span>Project group <button
+                      aria-label="Remove Project group">×</button></span></div>
+              </div>
+              <div class="vb-email-row">Subject</div>
+              <div class="vb-email-body">Write your message…</div><button class="vb-button" id="vbResetRecipients"
+                type="button">Reset recipients</button>
+            </div>
+            <details class="vb-reveal">
+              <summary>Reveal the reasoning</summary>
+              <p><code>Wrap</code> can arrange chips on several lines. <code>InputChip</code> represents an input entity
+                with an optional delete action; <code>Chip</code> can represent a simple label. Gmail-inspired
+                illustration, not its implementation. The browser removal is a prepared simulation.</p>
+            </details>
+          </article>
+          <div class="g-question">
+            <h3>Share someone else’s discovery.</h3>
+            <p>In pairs, share one interesting discovery from a classmate’s HW4 research. Give one use case and one
+              alternative. Invite two pairs to report back.</p>
+          </div>
+          <div class="g-question"><span class="kicker">DISCUSS BEFORE REVEALING</span>
+            <h3>Card or Container?</h3>
+            <details>
+              <summary>Reveal discussion notes</summary>
+              <p>Card provides Material card styling and semantics; Container is a general convenience widget.</p>
+            </details>
+          </div>
+          <div class="g-question"><span class="kicker">DISCUSS BEFORE REVEALING</span>
+            <h3>Wrap or Row for a set of chips?</h3>
+            <details>
+              <summary>Reveal discussion notes</summary>
+              <p>Wrap creates additional runs when space runs out; Row does not wrap.</p>
+            </details>
+          </div>
+          <div class="g-question"><span class="kicker">DISCUSS BEFORE REVEALING</span>
+            <h3>RichText or several Text widgets?</h3>
+            <details>
+              <summary>Reveal discussion notes</summary>
+              <p>RichText represents one inline text flow, with styles in spans.</p>
+            </details>
+          </div>
+          <div class="g-question"><span class="kicker">DISCUSS BEFORE REVEALING</span>
+            <h3>Image versus ImageProvider?</h3>
+            <details>
+              <summary>Reveal discussion notes</summary>
+              <p>Image is a widget; an ImageProvider resolves image data. AssetImage is one provider.</p>
+            </details>
+          </div>
+          <div class="g-question"><span class="kicker">DISCUSS BEFORE REVEALING</span>
+            <h3>GestureDetector or InkWell?</h3>
+            <details>
+              <summary>Reveal discussion notes</summary>
+              <p>GestureDetector recognizes a wider set of gestures; InkWell gives Material ink response for supported
+                gestures.</p>
+            </details>
+          </div>
+        </section>
+        <section class="lesson-step" data-step="8" hidden="" id="section-9">
+          <div class="section-top"><span class="overline">DISCUSSION · 09</span><span class="duration">10 MIN</span>
+          </div>
+          <h1 class="section-heading">Unbox a UI</h1>
+          <p class="g-lede">Work in pairs. Draw the widget tree for the post card first; compare your design with a
+            second pair before revealing the answer.</p>
+          <article class="visual-board"><span class="kicker">LOOK · PREDICT · REVEAL</span>
+            <h3>Unbox a PostCard</h3>
+            <p class="vb-lead">Sketch your own widget tree first. Then show the boundaries and compare it with the
+              proposed tree.</p>
+            <div class="vb-unbox">
+              <div class="vb-post-boundary">
+                <div class="vb-post-padding">
+                  <div class="vb-post-row"><span class="vb-post-avatar">AM</span><span class="vb-post-gap"></span>
+                    <div class="vb-post-column"><strong>Made lunch today</strong><small>5 min ago</small></div>
+                  </div>
+                </div>
+              </div><button aria-pressed="false" class="vb-button" data-annotate="vb-unbox" type="button">Show layout
+                boundaries</button>
+            </div>
+            <details class="vb-reveal">
+              <summary>Reveal the reasoning</summary>
+              <div class="vb-pair">
+                <div class="vb-panel">
+                  <h4>Source-level tree</h4><svg aria-label="Source-level PostCard tree" class="vb-tree" role="img"
+                    viewbox="0 0 360 252">
+                    <g class="vb-edges">
+                      <path
+                        d="M180 29V41 M180 63V75 M180 97V109 M180 131V140H65V150 M180 140V150 M180 140H295V150 M295 172V183 M295 205V214H248V225 M295 214H335V225">
+                      </path>
+                    </g>
+                    <g class="vb-node">
+                      <rect height="22" rx="5" width="94" x="133.0" y="7"></rect><text text-anchor="middle" x="180"
+                        y="22">PostCard</text>
+                    </g>
+                    <g class="vb-node">
+                      <rect height="22" rx="5" width="76" x="142.0" y="41"></rect><text text-anchor="middle" x="180"
+                        y="56">Card</text>
+                    </g>
+                    <g class="vb-node">
+                      <rect height="22" rx="5" width="80" x="140.0" y="75"></rect><text text-anchor="middle" x="180"
+                        y="90">Padding</text>
+                    </g>
+                    <g class="vb-node">
+                      <rect height="22" rx="5" width="65" x="147.5" y="109"></rect><text text-anchor="middle" x="180"
+                        y="124">Row</text>
+                    </g>
+                    <g class="vb-node">
+                      <rect height="22" rx="5" width="94" x="18.0" y="150"></rect><text text-anchor="middle" x="65"
+                        y="165">CircleAvatar</text>
+                    </g>
+                    <g class="vb-node">
+                      <rect height="22" rx="5" width="82" x="139.0" y="150"></rect><text text-anchor="middle" x="180"
+                        y="165">SizedBox</text>
+                    </g>
+                    <g class="vb-node">
+                      <rect height="22" rx="5" width="85" x="252.5" y="150"></rect><text text-anchor="middle" x="295"
+                        y="165">Expanded</text>
+                    </g>
+                    <g class="vb-node">
+                      <rect height="22" rx="5" width="78" x="256.0" y="183"></rect><text text-anchor="middle" x="295"
+                        y="198">Column</text>
+                    </g>
+                    <g class="vb-node">
+                      <rect height="22" rx="5" width="65" x="215.5" y="225"></rect><text text-anchor="middle" x="248"
+                        y="240">Text</text>
+                    </g>
+                    <g class="vb-node">
+                      <rect height="22" rx="5" width="46" x="312.0" y="225"></rect><text text-anchor="middle" x="335"
+                        y="240">Text</text>
+                    </g>
+                  </svg>
+                </div>
+                <div class="vb-panel">
+                  <h4>What changes between posts?</h4>
+                  <pre class="vb-code">PostCard(
+  initials: 'AM',
+  comment: 'Made lunch today',
+  time: '5 min ago',
+)</pre>
+                  <p>One widget class, different constructor arguments. The diagram omits framework internals.</p>
+                </div>
+              </div>
+            </details>
+            <p class="source-note">Original adaptation of Flutter Apprentice, Ch. 3, pp. 112–116; unboxing method from
+              Ch. 4, pp. 126–128.</p>
+          </article>
+          <div class="study-pair">
+            <article class="screen-study">
+              <h3>01 · Post card — live challenge</h3>
+              <div class="apprentice-card post-example">
+                <div class="avatar">AM</div>
+                <div><strong>Made lunch today</strong><small>5 min ago</small></div>
+              </div>
+              <p>Which widgets are visible? Which wrappers are invisible? How can the same card show another post?</p>
+              <details>
+                <summary>Reveal one possible tree</summary>
+                <pre>PostCard
+└─ Card
+   └─ Padding
+      └─ Row
+         ├─ CircleAvatar
+         ├─ SizedBox
+         └─ Expanded
+            └─ Column
+               ├─ Text (comment)
+               └─ Text (time)</pre>
+              </details>
+              <p class="source-note">Adapted from Ch. 3, pp. 112–116.</p>
+            </article>
+            <article class="screen-study">
+              <h3>02 · Category card — compare</h3>
+              <div class="apprentice-card category-example">
+                <div class="food-picture"><span>Yummy</span>
+                  <div class="plate">🍰</div><em>Sweet</em>
+                </div>
+                <div class="food-footer"><strong>Desserts</strong><small>16 places</small></div>
+              </div>
+              <p>What changes when text is placed over an image rather than beside it?</p>
+              <details>
+                <summary>Reveal one possible tree</summary>
+                <pre>CategoryCard
+└─ Card
+   └─ Column
+      ├─ Stack
+      │  ├─ ClipRRect → Image
+      │  ├─ Positioned → Text
+      │  └─ Positioned → RotatedBox → Text
+      └─ ListTile
+         ├─ Text (title)
+         └─ Text (subtitle)</pre>
+              </details>
+              <p class="source-note">Original schematic based on the unboxing and tree in Ch. 4, pp. 126–128; see Ch. 3,
+                pp. 105–110.</p>
+            </article>
+          </div>
+          <details class="g-extra">
+            <summary>Additional screen analysis · independent extension</summary>
+            <div class="screen-grid">
+              <article class="screen-study">
+                <h3>Travel</h3>
+                <div class="phone-study">
+                  <div class="sample-bar">←   Explore</div>
+                  <div class="travel-photo"><img alt="Mountain illustration" class="land"
+                      src="images/layout-landscape.svg" /><span>♡</span></div>
+                  <div class="screen-pad"><strong>Mountain escape</strong>
+                    <div>⌖ Interlaken　 ★ 4.8</div>
+                    <div class="chips"><span>Nature</span><span>Hiking</span></div><span
+                      aria-label="Illustrative Explore button" class="demo-btn" role="img">Explore</span>
+                  </div>
+                </div>
+                <details>
+                  <summary>Reveal one possible tree</summary>
+                  <pre>Scaffold
+├─ AppBar
+└─ Padding
+   └─ Column
+      ├─ Stack
+      │  ├─ Image
+      │  └─ Positioned → IconButton
+      ├─ Text
+      ├─ Row → Icon, Text, Icon, Text
+      ├─ Wrap → Chip, Chip
+      └─ FilledButton</pre>
+                </details>
+                <p>Where is the favorite icon positioned?</p>
+              </article>
+              <article class="screen-study">
+                <h3>Shop</h3>
+                <div class="phone-study">
+                  <div class="sample-bar">Shop　♡</div>
+                  <div class="screen-pad"><input aria-label="Search" placeholder="Search" />
+                    <div class="chips"><span>All</span><span>New</span></div>
+                    <div class="product-grid">
+                      <div>
+                        <div>🎧</div><strong>Product 1</strong><small>$24</small>
+                      </div>
+                      <div>
+                        <div>⌚</div><strong>Product 2</strong><small>$24</small>
+                      </div>
+                      <div>
+                        <div>🎒</div><strong>Product 3</strong><small>$24</small>
+                      </div>
+                      <div>
+                        <div>👟</div><strong>Product 4</strong><small>$24</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <details>
+                  <summary>Reveal one possible tree</summary>
+                  <pre>Scaffold
+├─ AppBar
+└─ Column
+   ├─ TextField
+   ├─ Wrap → Chip…
+   └─ Expanded
+      └─ GridView.builder
+         └─ ProductCard
+            └─ Column → Image, Text, Text</pre>
+                </details>
+                <p>What would you extract as a configurable component?</p>
+              </article>
+              <article class="screen-study">
+                <h3>Social</h3>
+                <div class="phone-study">
+                  <div class="sample-bar">Campus feed</div>
+                  <div class="screen-pad">
+                    <div class="mini-tile">
+                      <div class="avatar small">S</div>
+                      <div>Student<small>5 min ago</small></div>
+                    </div><img alt="Mountain illustration" class="land" src="images/layout-landscape.svg" />
+                    <p>Today’s Flutter workshop!</p>
+                    <div class="sample-bar">♡　☏　↗</div>
+                    <hr />
+                    <div class="mini-tile">
+                      <div class="avatar small">A</div>
+                      <div>Another post<small>20 min ago</small></div>
+                    </div>
+                  </div>
+                </div>
+                <details>
+                  <summary>Reveal one possible tree</summary>
+                  <pre>Scaffold
+├─ AppBar
+└─ ListView.builder
+   └─ PostCard
+      └─ Column
+         ├─ Row → CircleAvatar, Column
+         ├─ Image
+         ├─ Text
+         └─ Row → IconButton…</pre>
+                </details>
+                <p>What should change when a user likes a post?</p>
+              </article>
+            </div>
+          </details>
+          <details class="g-extra">
+            <summary>Additional screen analysis · independent extension</summary>
+            <div class="g-question">
+              <h3>Group task</h3>
+              <p>Draw a tree on paper, then share it. Which parts are visible? Which are layouts? Which should be
+                reusable? No single correct tree is required.</p>
+            </div>
+          </details>
+        </section>
+        <section class="lesson-step" data-step="9" hidden="" id="section-10">
+          <div class="section-top"><span class="overline">DISCUSSION · 10</span><span class="duration">20 MIN</span>
+          </div>
+          <h1 class="section-heading">Build together</h1>
+          <p class="g-lede">Follow along with the instructor. Start with a complete runnable app and make three changes
+            yourself. No packages, images, or new project setup are required if you already have a working Flutter
+            project.</p>
+          <article class="visual-board"><span class="kicker">LOOK · PREDICT · REVEAL</span>
+            <h3>See the problem before fixing it</h3>
+            <p class="vb-lead">Narrow the frame, observe the long comment, then toggle the repair. Reproduce this with
+              your own Flutter code.</p><label class="vb-range">Screen width <input id="vbPostWidth" max="340" min="180"
+                type="range" value="270" /><output id="vbPostValue">270</output></label><label class="vb-check"><input
+                id="vbFix" type="checkbox" /> Apply Expanded to text Column</label>
+            <div class="vb-post-sim" id="vbPostSim">
+              <div class="vb-sim-card"><span class="vb-post-avatar">JR</span>
+                <div class="vb-sim-text"><b>I made a new recipe today with vegetables, herbs and homemade
+                    dressing.</b><small>20 min ago</small></div><span class="vb-overflow"
+                  title="Simulated overflow"></span>
+              </div>
+            </div>
+            <pre class="vb-code" id="vbRepairCode"></pre>
+            <p aria-live="polite" id="vbRepairNote"></p>
+            <details class="vb-reveal">
+              <summary>Reveal the reasoning</summary>
+              <p>In a bounded Row, non-flex children are initially laid out without a finite main-axis width.
+                <code>Expanded</code> gives the text Column a bounded share of the remaining width. It can then wrap.
+                This is a specific fix, not a universal repair.</p>
+            </details>
+            <p class="source-note">Conceptual browser simulation of the existing starter and checkpoint; verify in
+              Flutter.</p>
+          </article>
+          <div class="lab-panel"><span class="kicker">20-MINUTE LIVE CODING · POSTCARD</span>
+            <h3>Build a small Food Journal</h3>
+            <p>Use DartPad in Flutter mode or replace lib/main.dart in a prepared project. If internet is unreliable,
+              pair up or use the local Flutter SDK. The source uses the standard material.dart import; follow the same
+              SDK setup as Codelab 07–08.</p>
+            <div class="live-actions"><a class="external-demo" href="https://dartpad.dev/" rel="noopener"
+                target="_blank">Open DartPad ↗</a><a class="external-demo" download="post_card_starter.dart"
+                href="examples/post_card_starter.dart">Download starter</a><button class="external-demo copy-live"
+                data-copy-live="starterCode" type="button">Copy starter</button></div>
+            <div class="study-pair">
+              <div class="screen-study">
+                <h3>Starting UI</h3>
+                <div class="apprentice-card post-example">
+                  <div class="avatar">AM</div>
+                  <div><strong>Made lunch today</strong><small>5 min ago</small></div>
+                </div>
+                <div class="apprentice-card post-example">
+                  <div class="avatar">SK</div>
+                  <div><strong>Tried a new recipe</strong><small>12 min ago</small></div>
+                </div>
+              </div>
+              <div class="screen-study">
+                <h3>Target behavior</h3>
+                <div class="apprentice-card post-example">
+                  <div class="avatar">JR</div>
+                  <div><strong>A new recipe with vegetables, herbs and homemade dressing.</strong><small>20 min
+                      ago</small></div>
+                </div><button class="demo-btn" id="tapTarget" type="button">Tap to test a response</button>
+                <p aria-live="polite" id="tapMessage"></p>
+              </div>
+            </div>
+            <details>
+              <summary>View starter main.dart</summary>
+              <pre class="live-code" id="starterCode">import 'package:flutter/material.dart';
+
+void main() =&gt; runApp(const WorkshopApp());
+
+class WorkshopApp extends StatelessWidget {
+  const WorkshopApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Food Journal')),
+        body: ListView(
+          padding: const EdgeInsets.all(16),
+          children: const [
+            PostCard(initials: 'AM', comment: 'Made lunch today', time: '5 min ago'),
+            PostCard(initials: 'SK', comment: 'Tried a new recipe', time: '12 min ago'),
+            // TODO 1: Add a third PostCard with a long comment.
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class PostCard extends StatelessWidget {
+  final String initials;
+  final String comment;
+  final String time;
+
+  const PostCard({super.key, required this.initials,
+    required this.comment, required this.time});
+
+  @override
+  Widget build(BuildContext context) {
+    // TODO 3: Make the card respond to a tap.
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CircleAvatar(child: Text(initials)),
+            const SizedBox(width: 12),
+            // TODO 2: Repair overflow in this text area.
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(comment, style: Theme.of(context).textTheme.titleMedium),
+                Text(time, style: Theme.of(context).textTheme.bodySmall),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+</pre>
+            </details>
+          </div>
+          <div class="live-steps">
+            <article><span class="kicker">0–4 MIN · RUN &amp; TRACE</span>
+              <h3>01 · Read the starter</h3>
+              <p>Run the app. Find the constructor arguments for the two cards. Point to the Row, Column, and ListView
+                in your code.</p><label><input type="checkbox" /> I can identify the three layouts.</label>
+            </article>
+            <article><span class="kicker">4–9 MIN · MODIFY</span>
+              <h3>02 · Reuse the card</h3>
+              <p>Add a third PostCard with your own initials, a long comment and a time. Make the window narrow. What
+                happens, and why?</p><label><input type="checkbox" /> I created a new card and observed its
+                layout.</label>
+            </article>
+            <article><span class="kicker">9–15 MIN · REPAIR</span>
+              <h3>03 · Fix the text area</h3>
+              <p>Find the widget that can give the text column the remaining Row width. Predict the result, apply it and
+                run again.</p>
+              <details>
+                <summary>Hint after trying</summary>
+                <p>Wrap the text Column in Expanded. The Row must have a finite width; ListView supplies a bounded
+                  cross-axis here.</p>
+              </details><label><input type="checkbox" /> My long text wraps inside the card.</label>
+            </article>
+            <article><span class="kicker">15–20 MIN · INTERACT</span>
+              <h3>04 · Respond to a tap</h3>
+              <p>Wrap the card's Padding in InkWell (inside Card). Configure onTap with a callback that prints the
+                initials or shows a SnackBar. Compare with a partner.</p>
+              <details>
+                <summary>Hint after trying</summary>
+                <pre>onTap: () =&gt; debugPrint(initials),</pre>
+                <p>The callback can run without storing changing local state.</p>
+              </details><label><input type="checkbox" /> My card responds to a tap.</label>
+            </article>
+          </div>
+          <details class="g-extra">
+            <summary>Reveal checkpoint after students attempt all changes</summary>
+            <p>One possible implementation. A SnackBar makes the response visible without introducing setState.</p>
+            <div class="live-actions"><a class="external-demo" download="post_card_checkpoint.dart"
+                href="examples/post_card_checkpoint.dart">Download checkpoint</a><button class="external-demo copy-live"
+                data-copy-live="checkpointCode" type="button">Copy checkpoint</button></div>
+            <pre class="live-code" id="checkpointCode">import 'package:flutter/material.dart';
+
+void main() =&gt; runApp(const WorkshopApp());
+
+class WorkshopApp extends StatelessWidget {
+  const WorkshopApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Food Journal')),
+        body: ListView(
+          padding: const EdgeInsets.all(16),
+          children: const [
+            PostCard(initials: 'AM', comment: 'Made lunch today', time: '5 min ago'),
+            PostCard(initials: 'SK', comment: 'Tried a new recipe', time: '12 min ago'),
+            PostCard(initials: 'JR', comment: 'I made a new recipe today with vegetables, herbs, and a delicious homemade dressing.', time: '20 min ago'),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class PostCard extends StatelessWidget {
+  final String initials;
+  final String comment;
+  final String time;
+
+  const PostCard({super.key, required this.initials,
+    required this.comment, required this.time});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: InkWell(
+        onTap: () =&gt; ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Selected post by $initials')),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CircleAvatar(child: Text(initials)),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(comment, style: Theme.of(context).textTheme.titleMedium),
+                    Text(time, style: Theme.of(context).textTheme.bodySmall),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+</pre>
+          </details>
+          <p class="source-note">Original exercise inspired by Flutter Apprentice Ch. 3, pp. 112–116 (PostCard); Ch. 5,
+            p. 161 (ListView); Ch. 7, pp. 219–221 (InkWell). The simplified local data intentionally avoids the book's
+            model, navigation and state-management scaffolding.</p>
+          <details class="g-extra">
+            <summary>Extended screen workshop · Romane Jaquez and destination card</summary>
+            <div class="g-question">
+              <h3>Unbox the destination card</h3>
+              <div class="phone-study small-phone">
+                <div class="travel-photo"><img alt="Mountain illustration" class="land"
+                    src="images/layout-landscape.svg" /><span>♡</span></div>
+                <div class="screen-pad"><strong>Mountain escape</strong>
+                  <div>⌖ Interlaken　 ★ 4.8</div><span aria-label="Illustrative Explore button" class="demo-btn"
+                    role="img">Explore</span>
+                </div>
+              </div>
+              <details>
+                <summary>Explore an alternative destination tree and source</summary>
+                <div class="lab-panel tree-explorer" data-tree="mount">
+                  <h3>Decompose a destination preview</h3>
+                  <p>Simplified original screen inspired by the travel workshop. The teal block represents image content
+                    without external assets.</p>
+                  <div class="tree-layout">
+                    <div class="mock-phone">
+                      <div class="mock-scaffold" data-region="scaffold">
+                        <div class="mini-appbar" data-region="bar"><span data-region="title">Discover</span></div>
+                        <div class="mock-pad" data-region="pad">
+                          <div class="mock-col" data-region="col"><b data-region="hello">Explore the mountains</b>
+                            <div class="mount-art" data-region="stack">
+                              <div class="mount-flat" data-region="mount"></div>
+                              <div class="mount-label" data-region="pos"><span data-region="caption">Mauna Loa</span>
+                              </div>
+                            </div>
+                            <div class="mock-row" data-region="row"><span data-region="star">★</span><span
+                                data-region="rating">4.8</span></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="tree-scroll">
+                      <ul class="branch-tree">
+                        <li><button data-node="scaffold" type="button">Scaffold</button>
+                          <ul>
+                            <li><button data-node="bar" type="button">AppBar</button>
+                              <ul>
+                                <li><button data-node="title" type="button">Text</button></li>
+                              </ul>
+                            </li>
+                            <li><button data-node="pad" type="button">Padding</button>
+                              <ul>
+                                <li><button data-node="col" type="button">Column</button>
+                                  <ul>
+                                    <li><button data-node="hello" type="button">Text</button></li>
+                                    <li><button data-node="size" type="button">SizedBox</button>
+                                      <ul>
+                                        <li><button data-node="stack" type="button">Stack</button>
+                                          <ul>
+                                            <li><button data-node="mount" type="button">ColoredBox</button></li>
+                                            <li><button data-node="pos" type="button">Positioned</button>
+                                              <ul>
+                                                <li><button data-node="caption" type="button">Text</button></li>
+                                              </ul>
+                                            </li>
+                                          </ul>
+                                        </li>
+                                      </ul>
+                                    </li>
+                                    <li><button data-node="row" type="button">Row</button>
+                                      <ul>
+                                        <li><button data-node="star" type="button">Icon</button></li>
+                                        <li><button data-node="rating" type="button">Text</button></li>
+                                      </ul>
+                                    </li>
+                                  </ul>
+                                </li>
+                              </ul>
+                            </li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="graph-tree">
+                    <p class="source-note">Branching composition diagram — select a node to trace it.</p>
+                    <div class="graph-scroll" data-graph=""></div>
+                  </div>
+                  <p aria-live="polite" class="tree-status">Choose a node or highlighted screen region.</p>
+                  <pre class="tree-code"><span data-code-node="scaffold">Scaffold(</span>
+<span data-code-node="bar">  appBar: AppBar(</span>
+<span data-code-node="title">    title: const Text('Discover'),</span>
+<span data-code-node="bar">  ),</span>
+<span data-code-node="pad">  body: Padding(</span>
+<span data-code-node="pad">    padding: const EdgeInsets.all(16),</span>
+<span data-code-node="col">    child: Column(</span>
+<span data-code-node="col">      crossAxisAlignment: CrossAxisAlignment.start,</span>
+<span data-code-node="col">      children: [</span>
+<span data-code-node="hello">        const Text('Explore the mountains'),</span>
+<span data-code-node="size">        SizedBox(height: 160, child:</span>
+<span data-code-node="stack">          Stack(</span>
+<span data-code-node="stack">          fit: StackFit.expand,</span>
+<span data-code-node="stack">          children: [</span>
+<span data-code-node="mount">            const ColoredBox(color: Colors.teal),</span>
+<span data-code-node="pos">            const Positioned(left: 12, bottom: 12,</span>
+<span data-code-node="caption">              child: Text('Mauna Loa')),</span>
+<span data-code-node="stack">          ],</span>
+<span data-code-node="stack">        )),</span>
+<span data-code-node="row">        const Row(children: [</span>
+<span data-code-node="star">          Icon(Icons.star),</span>
+<span data-code-node="rating">          Text('4.8'),</span>
+<span data-code-node="row">        ]),</span>
+<span data-code-node="col">      ],</span>
+<span data-code-node="col">    ),</span>
+<span data-code-node="pad">  ),</span>
+<span data-code-node="scaffold">)</span>
+</pre>
+                  <p class="source-note">Source-level tree: framework-generated elements and internal widgets are
+                    intentionally omitted.</p>
+                </div>
+              </details>
+            </div>
+            <div class="g-question"><span class="kicker">DISCUSS BEFORE REVEALING</span>
+              <h3>How would you reuse this card for ten destinations?</h3>
+              <details>
+                <summary>Reveal discussion notes</summary>
+                <p>Create a DestinationCard StatelessWidget with final fields, required constructor parameters for name
+                  and image, and optional styling or callbacks. Build the same subtree with different inputs.</p>
+              </details>
+            </div>
+            <div class="g-question"><span class="kicker">DISCUSS BEFORE REVEALING</span>
+              <h3>What if the name is very long?</h3>
+              <details>
+                <summary>Reveal discussion notes</summary>
+                <p>Check the available width, choose an appropriate flex child, and decide wrapping or ellipsis. Test
+                  with different screen sizes.</p>
+              </details>
+            </div>
+            <div class="lab-panel">
+              <h3>Compare with the original workshop</h3>
+              <p>Open the original screens after students propose their own structure.</p>
+              <div class="lab-actions"><a href="https://romanejaquez.github.io/flutter-codelab1/" rel="noopener"
+                  target="_blank">Splash</a><a href="https://romanejaquez.github.io/flutter-codelab2/" rel="noopener"
+                  target="_blank">Landing</a><a href="https://romanejaquez.github.io/flutter-codelab3/" rel="noopener"
+                  target="_blank">Details</a></div>
+            </div>
+          </details>
+        </section>
+        <section class="lesson-step" data-step="10" hidden="" id="section-11">
+          <div class="section-top"><span class="overline">DISCUSSION · 11</span><span class="duration">10 MIN</span>
+          </div>
+          <h1 class="section-heading">Predict &amp; verify</h1>
+          <p class="g-lede">Predict first, then verify. In the first five minutes, compare Row alignment. In the next
+            five, relate remaining space and Expanded to the PostCard repair.</p><a class="external-demo"
+            href="https://flutter-layouts-demo.web.app/" rel="noopener" target="_blank">Open Flutter Layout Demo ↗</a>
+          <div class="g-question"><span class="kicker">DISCUSS BEFORE REVEALING</span>
+            <h3>Row: what happens to free space with spaceBetween?</h3>
+            <details>
+              <summary>Reveal discussion notes</summary>
+              <p>The first and last child sit at the ends; free space is distributed between children, assuming positive
+                available space.</p>
+            </details>
+          </div>
+          <div class="lab-panel" data-lab="axes"><span class="kicker">VISUAL LAB · CONCEPTUAL SIMULATION</span>
+            <h3>Flex alignment explorer</h3>
+            <p>Observe main axis, cross axis, and MainAxisSize. This bounded LTR simulation uses three differently sized
+              boxes. Baseline is demonstrated in a separate text example.</p>
+            <div class="lab-controls"><label>Direction<select data-control="dir">
+                  <option value="row">Row</option>
+                  <option value="column">Column</option>
+                </select></label><label>MainAxisAlignment<select data-control="main">
+                  <option value="start">start</option>
+                  <option value="center">center</option>
+                  <option value="end">end</option>
+                  <option selected="" value="spaceBetween">spaceBetween</option>
+                  <option value="spaceAround">spaceAround</option>
+                  <option value="spaceEvenly">spaceEvenly</option>
+                </select></label><label>CrossAxisAlignment<select data-control="cross">
+                  <option value="start">start</option>
+                  <option selected="" value="center">center</option>
+                  <option value="end">end</option>
+                  <option value="stretch">stretch</option>
+                </select></label><label>MainAxisSize<select data-control="size">
+                  <option selected="" value="max">max</option>
+                  <option value="min">min</option>
+                </select></label></div>
+            <div class="lab-stage" data-stage=""></div>
+            <pre aria-live="polite" class="lab-output" data-output=""></pre>
+            <p aria-live="polite" class="lab-explain" data-explain=""></p>
+          </div>
+          <div class="g-question"><span class="kicker">DISCUSS BEFORE REVEALING</span>
+            <h3>Can Expanded repair every overflow?</h3>
+            <details>
+              <summary>Reveal discussion notes</summary>
+              <p>No. It is a Flex child helper and requires appropriate bounded main-axis constraints. It cannot repair
+                every type of overflow.</p>
+            </details>
+          </div>
+          <div class="lab-panel" data-lab="flex"><span class="kicker">VISUAL LAB · CONCEPTUAL SIMULATION</span>
+            <h3>Allocate remaining space</h3>
+            <p>The model uses a bounded Row, one fixed-width child, and two flex children. Flexible(loose) may choose
+              less than its allocation.</p>
+            <div class="lab-controls"><label>Available width <output data-val="width">300</output><input
+                  data-control="width" max="360" min="180" step="10" type="range" value="300" /></label><label>Fixed
+                child width <output data-val="fixed">60</output><input data-control="fixed" max="100" min="20" step="10"
+                  type="range" value="60" /></label><label>First flex <output data-val="a">2</output><input
+                  data-control="a" max="4" min="1" step="1" type="range" value="2" /></label><label>Second flex <output
+                  data-val="b">1</output><input data-control="b" max="4" min="1" step="1" type="range"
+                  value="1" /></label><label>First child fit<select data-control="mode">
+                  <option selected="" value="tight">Expanded (tight)</option>
+                  <option value="loose">Flexible (loose)</option>
+                </select></label></div>
+            <div class="lab-stage" data-stage=""></div>
+            <pre aria-live="polite" class="lab-output" data-output=""></pre>
+            <p aria-live="polite" class="lab-explain" data-explain=""></p>
+          </div>
+          <div class="g-question"><span class="kicker">DISCUSS BEFORE REVEALING</span>
+            <h3>Which child is painted last in a Stack?</h3>
+            <details>
+              <summary>Reveal discussion notes</summary>
+              <p>The last child in the children list is painted on top of earlier children, when they overlap.</p>
+            </details>
+          </div>
+          <details class="g-extra">
+            <summary>Extra: Stack layering experiment</summary>
+            <div class="lab-panel" data-lab="stack"><span class="kicker">VISUAL LAB · CONCEPTUAL SIMULATION</span>
+              <h3>Layer order and positioning</h3>
+              <p>Change paint order and the overlay offsets.</p>
+              <div class="lab-controls"><label>Child order<select data-control="order">
+                    <option value="normal">A, B, C</option>
+                    <option value="swap">B, A, C</option>
+                  </select></label><label>Overlay left <output data-val="left">100</output><input data-control="left"
+                    max="140" min="0" step="5" type="range" value="100" /></label><label>Overlay top <output
+                    data-val="top">65</output><input data-control="top" max="90" min="0" step="5" type="range"
+                    value="65" /></label></div>
+              <div class="lab-stage" data-stage=""></div>
+              <pre aria-live="polite" class="lab-output" data-output=""></pre>
+              <p aria-live="polite" class="lab-explain" data-explain=""></p>
+            </div>
+          </details>
+        </section>
+        <section class="lesson-step" data-step="11" hidden="" id="section-12">
+          <div class="section-top"><span class="overline">DISCUSSION · 12</span><span class="duration">5 MIN</span>
+          </div>
+          <h1 class="section-heading">Reflect &amp; continue</h1>
+          <article class="visual-board"><span class="kicker">LOOK · PREDICT · REVEAL</span>
+            <h3>Exit ticket: identify, choose, explain</h3>
+            <p class="vb-lead">With a partner, name one display widget, one invisible layout widget, one scrolling
+              widget and one gesture-aware widget in a screen you know.</p>
+            <div class="vb-exit">
+              <span>See</span><i>→</i><span>Choose</span><i>→</i><span>Build</span><i>→</i><span>Verify</span></div>
+          </article>
+          <div class="g-question">
+            <h3>Exit discussion</h3>
+            <p>Show your partner the running card or explain the repair using your tree. Name one widget you would
+              choose differently, and write one question for the extended codelab.</p>
+          </div>
+          <div class="g-question"><span class="kicker">DISCUSS BEFORE REVEALING</span>
+            <h3>What did you change your mind about today?</h3>
+            <details>
+              <summary>Reveal discussion notes</summary>
+              <p>A strong answer compares your initial proposal to a peer’s idea or an observed result.</p>
+            </details>
+          </div>
+          <div class="lab-panel">
+            <h3>Continue independently</h3>
+            <p>Return to Codelab 07–08, the shared Widget of the Week playlist, and the official documentation.
+              Implement one small component from a screen you analyzed.</p><a href="https://docs.flutter.dev/ui/widgets"
+              rel="noopener" target="_blank">Widget Catalog ↗</a> · <a href="https://www.youtube.com/@flutterdev"
+              rel="noopener" target="_blank">Official Flutter video channel ↗</a>
+          </div>
+          <div class="g-question">
+            <h3>Continue with Codelab 07–08</h3>
+            <p><strong>Part I:</strong> comprehensive widget gallery, styling, screen decomposition, and Romane Jaquez
+              workshop code. <strong>Part II:</strong> constraints, sizing, axes, Expanded/Flexible, Stack, Wrap,
+              overflow and Flutter Inspector. Use the shared Widget of the Week playlist to revisit any widget.</p>
+            <p><strong>Later lessons:</strong> lazy lists and grids, nested scrolling, state, form input and navigation.
+              Today is exposure, not mastery of those topics.</p>
+            <p class="source-note">Book reading: Ch. 3 pp. 84–123; Ch. 4 pp. 124–154; Ch. 5 pp. 155–186; Ch. 6 pp.
+              187–214; Ch. 7 pp. 215 onward. Detailed book examples and diagrams are not reproduced; the site uses
+              original illustrations.</p>
+          </div>
+        </section>
+        <footer aria-label="Lesson navigation" class="footer-controls">
+          <div class="footer-left"><span id="footerStep">Section 1 of 12</span><span class="footer-subtitle">Observe ·
+              Discuss · Verify</span></div>
+          <div class="footer-actions"><button class="footer-btn ghost" id="previousButton" type="button">←
+              Previous</button><button class="footer-btn secondary" id="markButton" type="button">✓ Mark
+              completed</button><button class="footer-btn primary" id="nextButton" type="button">Next →</button></div>
+        </footer>
+      </main>
+      <footer class="small-note" style="padding:20px 40px;text-align:center;border-top:1px solid var(--line)">SICT235 ·
+        PDB2 · 2026–2027 · Guided blended learning</footer>
+    </div>
+  </div>
+  <script src="js/visual70.js"></script>
+</body>
+
+</html>
